@@ -1,0 +1,71 @@
+{
+ "id": "mg_gate_m3pro",
+ "device": "m3pro",
+ "drafter": "base",
+ "W": 1024,
+ "fitted_on": "tuning",
+ "L_edges": [
+  2048,
+  4096,
+  8192,
+  16384
+ ],
+ "g_edges": [],
+ "acc_edges": [],
+ "table": [
+  [
+   [
+    [
+     3,
+     1,
+     7
+    ]
+   ]
+  ],
+  [
+   [
+    [
+     3,
+     1,
+     7
+    ]
+   ]
+  ],
+  [
+   [
+    [
+     3,
+     1,
+     7
+    ]
+   ]
+  ],
+  [
+   [
+    [
+     3,
+     1,
+     7
+    ]
+   ]
+  ],
+  [
+   [
+    [
+     3,
+     1,
+     7
+    ]
+   ]
+  ]
+ ],
+ "max_passes": 2,
+ "margin_stop": [
+  2.9727,
+  2.9727,
+  2.9727,
+  2.9727,
+  4.3008
+ ],
+ "note": "FORMATS 4b gate: 3 copies, 1 to 2 base W1024 passes, maxt 7; stop after pass 1 if the own token's margin < theta(L). Fit on the 11 laptop tuning traces that have margins, m3pro grid."
+}

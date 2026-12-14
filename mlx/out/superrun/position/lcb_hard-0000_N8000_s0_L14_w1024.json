@@ -1,0 +1,93 @@
+{
+ "id": "lcb_hard-0000_N8000",
+ "problem": "lcb_hard-0000",
+ "prefix_tokens": 8000,
+ "kind": "code",
+ "seed": 0,
+ "mlx": "0.32.5",
+ "N": 1500,
+ "plain_tok_s": 33.01505275680457,
+ "drafter": "L14",
+ "bits": 4,
+ "window": 1024,
+ "attn": "auto",
+ "layers": 14,
+ "plain_marks": [
+  30.700717416999396
+ ],
+ "runs": {
+  "copy_m2": {
+   "passes": 839,
+   "marks": [
+    23.38713937503053
+   ],
+   "tok_s": 42.616988264785796,
+   "speedup": 1.2915376941246723,
+   "N": 1500,
+   "first_diff_vs_plain": 136,
+   "speedup_vs_first_plain": 1.2908350799470467
+  },
+  "three_3:2:7": {
+   "cycles": 646,
+   "drafter_passes": 1291,
+   "tentative": 2236,
+   "accepted": 854,
+   "drafter_rows": 4979,
+   "target_rows": 2882,
+   "marks": [
+    27.219403041992337
+   ],
+   "tokens_per_cycle": 2.321981424148607,
+   "drafter_passes_per_cycle": 1.998452012383901,
+   "accepted_per_tentative": 0.3819320214669052,
+   "tok_s": 38.16756668392892,
+   "speedup": 1.1566948550900606,
+   "N": 1500,
+   "first_diff_vs_plain": 136,
+   "speedup_vs_first_plain": 1.1560655972619152
+  },
+  "three_3:2:3": {
+   "cycles": 715,
+   "drafter_passes": 1265,
+   "tentative": 1877,
+   "accepted": 785,
+   "drafter_rows": 3181,
+   "target_rows": 2592,
+   "marks": [
+    27.30978300003335
+   ],
+   "tokens_per_cycle": 2.097902097902098,
+   "drafter_passes_per_cycle": 1.7692307692307692,
+   "accepted_per_tentative": 0.41822056473095365,
+   "tok_s": 37.33315347047874,
+   "speedup": 1.1314073779236584,
+   "N": 1500,
+   "first_diff_vs_plain": 136,
+   "speedup_vs_first_plain": 1.1307918768290983
+  },
+  "three_1:1:2": {
+   "cycles": 825,
+   "drafter_passes": 824,
+   "tentative": 1189,
+   "accepted": 675,
+   "drafter_rows": 1995,
+   "target_rows": 2014,
+   "marks": [
+    23.88792954204837
+   ],
+   "tokens_per_cycle": 1.8181818181818181,
+   "drafter_passes_per_cycle": 0.9987878787878788,
+   "accepted_per_tentative": 0.567703952901598,
+   "tok_s": 42.089473353089474,
+   "speedup": 1.2755509850584286,
+   "N": 1500,
+   "first_diff_vs_plain": 136,
+   "speedup_vs_first_plain": 1.2748570678692803
+  }
+ },
+ "plain_repeat_marks": [
+  30.755488333001267
+ ],
+ "plain_repeat_tok_s": 32.979131475919765,
+ "plain_drift": 0.9989119726341372
+}

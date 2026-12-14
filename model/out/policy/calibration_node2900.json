@@ -1,0 +1,166 @@
+{
+ "node": "node2900",
+ "grid": "experiments/results/cap/cost_h100_node2641.json",
+ "offsets_ms": {
+  "v": 0.8946152497735227,
+  "plain": 0.8111876329621737,
+  "d_L10": 0.2656498419260819,
+  "d_base": 0.6731951630308446,
+  "d": 0.6731951630308446
+ },
+ "arms": {
+  "copy:m16": {
+   "aime2025-0006": {
+    "measured": 1.6227850345868915,
+    "predicted": 1.6158684529475265,
+    "predicted_grid": 1.5998479005498019,
+    "acc_per_cycle_measured": 1.9087799315849487,
+    "acc_per_cycle_replay": 1.9651731559381727
+   },
+   "aime2025-0008": {
+    "measured": 1.6512915207282985,
+    "predicted": 1.8089184781896328,
+    "predicted_grid": 1.7901267075701366,
+    "acc_per_cycle_measured": 1.9903426791277259,
+    "acc_per_cycle_replay": 2.2145580589254767
+   },
+   "aime2025-0009": {
+    "measured": 1.8548067076166712,
+    "predicted": 1.8840708315142847,
+    "predicted_grid": 1.8623878890399768,
+    "acc_per_cycle_measured": 2.3058077532785703,
+    "acc_per_cycle_replay": 2.340207693432792
+   },
+   "lcb_hard-0000": {
+    "measured": 1.5309991122603277,
+    "predicted": 1.7242848350698634,
+    "predicted_grid": 1.7044792973225764,
+    "acc_per_cycle_measured": 1.9054424199118734,
+    "acc_per_cycle_replay": 2.1416142417347075
+   }
+  },
+  "copy:m8": {
+   "aime2025-0006": {
+    "measured": 1.7335270718886566,
+    "predicted": 1.7475800769092975,
+    "predicted_grid": 1.7409511445516592,
+    "acc_per_cycle_measured": 1.967058459635014,
+    "acc_per_cycle_replay": 1.9992140836215027
+   },
+   "aime2025-0008": {
+    "measured": 1.7992898004457536,
+    "predicted": 1.8875339040867898,
+    "predicted_grid": 1.8797196460006307,
+    "acc_per_cycle_measured": 2.0871380120010437,
+    "acc_per_cycle_replay": 2.168315489903781
+   },
+   "aime2025-0009": {
+    "measured": 2.0221411176862745,
+    "predicted": 1.970500790558999,
+    "predicted_grid": 1.962513458984737,
+    "acc_per_cycle_measured": 2.3522493384298735,
+    "acc_per_cycle_replay": 2.2618037885213456
+   },
+   "lcb_hard-0000": {
+    "measured": 1.7106830360515801,
+    "predicted": 1.8283948522511198,
+    "predicted_grid": 1.821117846813275,
+    "acc_per_cycle_measured": 1.9858508129576766,
+    "acc_per_cycle_replay": 2.097260453532573
+   }
+  },
+  "three:L10:16:2:23": {
+   "aime2025-0006": {
+    "measured": 1.6714475864060045,
+    "predicted": 1.5848593736099055,
+    "predicted_grid": 1.6017370768572927,
+    "acc_per_cycle_measured": 2.62234461054288,
+    "acc_per_cycle_replay": 2.537173306267445
+   },
+   "aime2025-0008": {
+    "measured": 1.9769932562973749,
+    "predicted": 2.0077496331529394,
+    "predicted_grid": 2.02843524608902,
+    "acc_per_cycle_measured": 3.194888178913738,
+    "acc_per_cycle_replay": 3.2141422257934913
+   },
+   "aime2025-0009": {
+    "measured": 1.7643477949652504,
+    "predicted": 1.6959896667024443,
+    "predicted_grid": 1.7142358092900036,
+    "acc_per_cycle_measured": 2.85663274415283,
+    "acc_per_cycle_replay": 2.7040730099712693
+   },
+   "lcb_hard-0000": {
+    "measured": 1.4680113277071754,
+    "predicted": 1.5210584661141962,
+    "predicted_grid": 1.5383004276428838,
+    "acc_per_cycle_measured": 2.359882005899705,
+    "acc_per_cycle_replay": 2.41290906348967
+   }
+  },
+  "three:L10:8:2:15": {
+   "aime2025-0006": {
+    "measured": 1.514281482748926,
+    "predicted": 1.6063729736080634,
+    "predicted_grid": 1.626241531431027,
+    "acc_per_cycle_measured": 2.4071009477959984,
+    "acc_per_cycle_replay": 2.5268477574226154
+   },
+   "aime2025-0008": {
+    "measured": 1.9900527417987501,
+    "predicted": 2.0085839008814195,
+    "predicted_grid": 2.032156047898908,
+    "acc_per_cycle_measured": 3.1708283789139915,
+    "acc_per_cycle_replay": 3.1764939448084175
+   },
+   "aime2025-0009": {
+    "measured": 1.7715282347688395,
+    "predicted": 1.7102686480157712,
+    "predicted_grid": 1.7311745124851894,
+    "acc_per_cycle_measured": 2.824360105913504,
+    "acc_per_cycle_replay": 2.6931493014644
+   },
+   "lcb_hard-0000": {
+    "measured": 1.391968839750043,
+    "predicted": 1.5366700632403647,
+    "predicted_grid": 1.5562756978190628,
+    "acc_per_cycle_measured": 2.211777716339508,
+    "acc_per_cycle_replay": 2.408550353755833
+   }
+  },
+  "three:base:8:2:15": {
+   "aime2025-0006": {
+    "measured": 1.4389593052677483,
+    "predicted": 1.4319869805653689,
+    "predicted_grid": 1.4633103843106314,
+    "acc_per_cycle_measured": 3.265294771968854,
+    "acc_per_cycle_replay": 3.293688639551192
+   },
+   "aime2025-0008": {
+    "measured": 1.769971853182319,
+    "predicted": 1.794361959693748,
+    "predicted_grid": 1.833181273734393,
+    "acc_per_cycle_measured": 4.036649214659686,
+    "acc_per_cycle_replay": 4.1266726137377345
+   },
+   "aime2025-0009": {
+    "measured": 1.512292674428076,
+    "predicted": 1.5659272926317762,
+    "predicted_grid": 1.6011507461003012,
+    "acc_per_cycle_measured": 3.4835619420857826,
+    "acc_per_cycle_replay": 3.5698348951361
+   },
+   "lcb_hard-0000": {
+    "measured": 1.4524554088080013,
+    "predicted": 1.457714952492783,
+    "predicted_grid": 1.490982185935424,
+    "acc_per_cycle_measured": 3.336113427856547,
+    "acc_per_cycle_replay": 3.3140016570008286
+   }
+  }
+ },
+ "log_error_mean": 0.022780483310611062,
+ "log_error_rms": 0.05103173878759664,
+ "note_d": "d: default for drafters without a measured offset (L14), set to the base drafter's offset (deeper drafters pay more host time per pass); an assumption"
+}

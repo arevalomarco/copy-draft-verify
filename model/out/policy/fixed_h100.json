@@ -1,0 +1,44 @@
+{
+ "copy": {
+  "id": "fixed_copy_h100",
+  "device": "h100",
+  "drafter": null,
+  "W": null,
+  "fitted_on": "tuning",
+  "L_edges": [],
+  "g_edges": [],
+  "acc_edges": [],
+  "table": [
+   [
+    [
+     [
+      7,
+      0,
+      7
+     ]
+    ]
+   ]
+  ]
+ },
+ "three": {
+  "id": "fixed_three_h100",
+  "device": "h100",
+  "drafter": "L10",
+  "W": 4096,
+  "fitted_on": "tuning",
+  "L_edges": [],
+  "g_edges": [],
+  "acc_edges": [],
+  "table": [
+   [
+    [
+     [
+      7,
+      2,
+      15
+     ]
+    ]
+   ]
+  ]
+ }
+}

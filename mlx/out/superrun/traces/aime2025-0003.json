@@ -1,0 +1,30 @@
+{
+ "id": "aime2025-0003",
+ "kind": "math",
+ "split": "tuning",
+ "seed": 0,
+ "cap": 8000,
+ "finished": "eos",
+ "n_tokens": 7132,
+ "prompt_len": 79,
+ "device": "m3pro",
+ "node": "HWRWTP24L4.tld",
+ "chip": "Apple M3 Pro",
+ "versions": {
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2"
+ },
+ "target": "mlx-community/Qwen3-4B-4bit",
+ "plain_tok_s": 39.146182496540895,
+ "t_plain_timed": false,
+ "attn": "stock",
+ "drafters": {
+  "base": "Qwen/Qwen3-0.6B",
+  "L14": "h100/drafters/L14",
+  "L10": "h100/drafters/L10"
+ },
+ "drafter_bits": 4,
+ "window_note": "drafter cache = prompt + W to W+1024 most recent tokens (models.WindowCache, slack 1024)",
+ "complete": true,
+ "wall_s": 233.43395805358887
+}

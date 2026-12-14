@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Drive a Slurm cluster over ssh: push a code snapshot, submit one job, watch it, pull results.
+# Needs an ssh master connection to $HOST that is already open (ControlMaster in ~/.ssh/config, opened by a
+# human who types the password and second factor). Never prompts.
+#
+#   cluster/ss submit [--cpu] [--after <jobid>] <name> <job script, relative to the repo> [HH:MM:SS] [VAR=value ...]
+#       default limit 04:00:00; --cpu: no GPU (CPU nodes of mit_preemptable); --after: start only once that job
+#       succeeded (cancelled automatically if it fails); VAR=value is exported to the job
+#       (no spaces or commas; '$HOME/...' is expanded on the cluster)
+#   cluster/ss q | log <name> [lines] | pull [name] | cancel <jobid> | sh '<cmd>'
+#
+# Remote layout:
+#   ~/ss/code-<name>/        code snapshot taken at submit time (a later push cannot change a running job)
+#   ~/ss/runs/<name>/        the job's RUN_DIR; ~/ss/runs/<name>.<jobid>.log is its Slurm log
+#   ~/orcd/scratch/ss/       SS_ROOT of cluster/env_*.sh: environments, the TTS fork checkout, Hugging Face cache,
+#                            prompts (shared by all jobs)
+set -euo pipefail
+
+HOST=engaging
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+RSH="ssh -o BatchMode=yes -o LogLevel=ERROR"
+SSH=($RSH "$HOST")
+
+ssh -O check "$HOST" 2>/dev/null || { echo "ss: no live ssh master connection to $HOST; open one in a terminal first" >&2; exit 1; }
+
+case "${1:-}" in
+  submit)
+    shift
+    # --requeue: preemptable jobs can be killed; every job skips finished units on restart.
+    res="-p mit_preemptable --requeue -G h100:1 -c 16 --mem=96G"
+    # CPU-only nodes of the same partition: mit_normal's CPU queue is often a day long.
+    if [ "${1:-}" = --cpu ]; then res="-p mit_preemptable --requeue -c 16 --mem=64G"; shift; fi
+    if [ "${1:-}" = --after ]; then
+      [[ ${2:-} =~ ^[0-9]+$ ]] || { echo "ss: --after needs a job id" >&2; exit 2; }
+      res+=" --dependency=afterok:$2 --kill-on-invalid-dep=yes"; shift 2
+    fi
+    name=$1 script=$2 limit=04:00:00
+    shift 2
+    if [[ ${1:-} =~ ^[0-9:-]+$ ]]; then limit=$1; shift; fi
+    extra=
+    for kv in "$@"; do
+      # pasted unquoted into the remote command: no separators, quotes or shell metacharacters ($ allowed)
+      re='^[A-Za-z_][A-Za-z0-9_]*=[^,[:space:]'\''"`;&|<>()]*$'
+      [[ $kv =~ $re ]] || { echo "ss: bad VAR=value '$kv'" >&2; exit 2; }
+      extra+=",$kv"
+    done
+    [ -f "$ROOT/$script" ] || { echo "ss: no such script $script" >&2; exit 2; }
+    # A second job on the same name would rsync over the live job's code and share its RUN_DIR.
+    [ -z "$("${SSH[@]}" "squeue --me -h -n ss-$name")" ] || { echo "ss: job ss-$name is already queued or running" >&2; exit 2; }
+    "${SSH[@]}" mkdir -p "ss/code-$name" ss/runs
+    rsync -az --delete --exclude .git/ --exclude results/ --exclude figures/ \
+      --exclude __pycache__/ --exclude .venv/ -e "$RSH" "$ROOT/" "$HOST:ss/code-$name/"
+    "${SSH[@]}" "mkdir -p \$HOME/ss/runs/$name && cd ss/code-$name && sbatch --parsable -J ss-$name \
+      $res --open-mode=append -t $limit \
+      -o \$HOME/ss/runs/$name.%j.log --export=ALL,RUN_DIR=\$HOME/ss/runs/$name,CODE_DIR=\$HOME/ss/code-$name$extra \
+      --wrap 'bash $script'"
+    ;;
+  q) "${SSH[@]}" 'squeue --me -o "%.10i %.14j %.9P %.8T %.10M %.10l %.20S %R"' ;;
+  log) "${SSH[@]}" "tail -n ${3:-60} \$(ls -t ss/runs/$2.*.log | head -1)" ;;
+  pull)
+    mkdir -p "$ROOT/experiments/results"
+    rsync -az --exclude '*.safetensors' --exclude '*.pt' --exclude 'profile_raw/' -e "$RSH" \
+      "$HOST:ss/runs/${2:-}" "$ROOT/experiments/results/"
+    if [ -n "${2:-}" ]; then  # the job's Slurm logs, next to its results
+      rsync -az --include "$2.*.log" --exclude '*' -e "$RSH" "$HOST:ss/runs/" "$ROOT/experiments/results/$2/slurm/"
+    fi
+    ;;
+  cancel) "${SSH[@]}" "scancel $2" ;;
+  sh) "${SSH[@]}" "$2" ;;
+  *) sed -n '2,14p' "$0" >&2; exit 2 ;;
+esac

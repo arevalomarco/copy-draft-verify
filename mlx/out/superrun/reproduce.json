@@ -1,0 +1,42 @@
+{
+ "what": "three levels (stock 0.6B 4-bit, W=1024, 2:2:7) vs copy drafts (m=2) vs plain, 2,500 tokens, seed 0, attn auto, MLX 0.32.5, M3 Pro; new = superrun/reproduce_runs, recorded = decoder3_auto",
+ "prompts": {
+  "m4": {
+   "new": {
+    "plain_tok_s": 46.02077372326541,
+    "plain_drift": 0.9728913182908611,
+    "copy_m2": 1.408587229448842,
+    "three_2:2:7": 1.7230651668936103,
+    "three_over_copy": 1.2232576945680664
+   },
+   "recorded": {
+    "plain_tok_s": 46.119682714497,
+    "plain_drift": 0.9950259128571612,
+    "copy_m2": 1.4134994352706252,
+    "three_2:2:7": 1.7112638393369946,
+    "three_over_copy": 1.2106576038421692
+   },
+   "ratio_change": 0.010407641835238346,
+   "mismatch_over_5pct": false
+  },
+  "c3": {
+   "new": {
+    "plain_tok_s": 45.69258050240358,
+    "plain_drift": 1.006044765291422,
+    "copy_m2": 1.3660651171604028,
+    "three_2:2:7": 1.4216085776517724,
+    "three_over_copy": 1.0406594530477624
+   },
+   "recorded": {
+    "plain_tok_s": 44.82301461205661,
+    "plain_drift": 1.0080653129190187,
+    "copy_m2": 1.3542808271409033,
+    "three_2:2:7": 1.40617304870497,
+    "three_over_copy": 1.0383171795126267
+   },
+   "ratio_change": 0.0022558362524975895,
+   "mismatch_over_5pct": false
+  }
+ },
+ "reproduced": true
+}

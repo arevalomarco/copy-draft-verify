@@ -1,0 +1,929 @@
+{
+ "h100": {
+  "rule_chosen_fixed": "copy:m7",
+  "sources": {
+   "seed 0": "model/out/prelim/heldout_eval2.json",
+   "seed 1": "model/out/prelim/heldout_eval3.json"
+  },
+  "rows": [
+   {
+    "adaptive": "adaptive:mg_gate_h100",
+    "baseline": "copy:m7",
+    "baseline_kind": "rule-chosen fixed",
+    "named": "fitted on tuning before eval2; arm fixed before eval2 ran",
+    "splits": {
+     "all": {
+      "measured seed 0": {
+       "geomean": 0.9881969040615679,
+       "lo": 0.9340852652904036,
+       "hi": 1.0461068490619359,
+       "ahead": 10,
+       "n": 21
+      },
+      "same text seed 0": {
+       "geomean": 0.9809914434494781,
+       "lo": 0.9280597909650007,
+       "hi": 1.0371273502442764,
+       "ahead": 10,
+       "n": 21,
+       "both_texts_n": 21
+      },
+      "measured seed 1": {
+       "geomean": 0.9814911819579522,
+       "lo": 0.922150053511319,
+       "hi": 1.0429398308502884,
+       "ahead": 11,
+       "n": 21
+      },
+      "same text seed 1": {
+       "geomean": 0.9792857655892939,
+       "lo": 0.9251277305646497,
+       "hi": 1.0395929235909247,
+       "ahead": 10,
+       "n": 21,
+       "both_texts_n": 21
+      },
+      "measured two seeds": {
+       "geomean": 0.9848383356544247,
+       "lo": 0.9312038275160948,
+       "hi": 1.0420742636638716,
+       "ahead": 10,
+       "n": 21
+      }
+     },
+     "math": {
+      "measured seed 0": {
+       "geomean": 1.0964625255936713,
+       "lo": 1.0313922632384804,
+       "hi": 1.157066771258913,
+       "ahead": 9,
+       "n": 10
+      },
+      "same text seed 0": {
+       "geomean": 1.0987148039736765,
+       "lo": 1.0376159467507744,
+       "hi": 1.1472596300388787,
+       "ahead": 9,
+       "n": 10,
+       "both_texts_n": 10
+      },
+      "measured seed 1": {
+       "geomean": 1.099041159624879,
+       "lo": 1.0469922627258306,
+       "hi": 1.1450497692480444,
+       "ahead": 9,
+       "n": 10
+      },
+      "same text seed 1": {
+       "geomean": 1.0999046523010674,
+       "lo": 1.0412598857620814,
+       "hi": 1.1470811944721473,
+       "ahead": 9,
+       "n": 10,
+       "both_texts_n": 10
+      },
+      "measured two seeds": {
+       "geomean": 1.097751085453206,
+       "lo": 1.03805130929201,
+       "hi": 1.147160305964846,
+       "ahead": 9,
+       "n": 10
+      }
+     },
+     "code": {
+      "measured seed 0": {
+       "geomean": 0.8990788012467906,
+       "lo": 0.8542482577862189,
+       "hi": 0.9516299242483995,
+       "ahead": 1,
+       "n": 11
+      },
+      "same text seed 0": {
+       "geomean": 0.884952551615621,
+       "lo": 0.8483427824204823,
+       "hi": 0.924051793714393,
+       "ahead": 1,
+       "n": 11,
+       "both_texts_n": 11
+      },
+      "measured seed 1": {
+       "geomean": 0.8855742669869275,
+       "lo": 0.8214874995928333,
+       "hi": 0.9521258583391744,
+       "ahead": 2,
+       "n": 11
+      },
+      "same text seed 1": {
+       "geomean": 0.8811499240032733,
+       "lo": 0.8394405151244155,
+       "hi": 0.9271532442971686,
+       "ahead": 1,
+       "n": 11,
+       "both_texts_n": 11
+      },
+      "measured two seeds": {
+       "geomean": 0.892300986426448,
+       "lo": 0.8450732136551354,
+       "hi": 0.9428368560308776,
+       "ahead": 1,
+       "n": 11
+      }
+     }
+    },
+    "verdict_basis": "two seeds",
+    "verdict": "fail"
+   },
+   {
+    "adaptive": "adaptive:mg_gate_h100",
+    "baseline": "three:L10:7:2:15",
+    "baseline_kind": "fixed three-level, same drafter",
+    "named": "fitted on tuning before eval2; arm fixed before eval2 ran",
+    "splits": {
+     "all": {
+      "measured seed 0": {
+       "geomean": 1.0427924067388339,
+       "lo": 1.022571242946795,
+       "hi": 1.0611182493656466,
+       "ahead": 18,
+       "n": 21
+      },
+      "same text seed 0": {
+       "geomean": 1.0235582540830215,
+       "lo": 1.0184530638631033,
+       "hi": 1.028416419283045,
+       "ahead": 21,
+       "n": 21,
+       "both_texts_n": 21
+      },
+      "measured seed 1": {
+       "geomean": 1.0195523835254003,
+       "lo": 0.9942631729504459,
+       "hi": 1.0465847593550965,
+       "ahead": 14,
+       "n": 21
+      },
+      "same text seed 1": {
+       "geomean": 1.0236889314764739,
+       "lo": 1.0185721711495836,
+       "hi": 1.0287343284042656,
+       "ahead": 21,
+       "n": 21,
+       "both_texts_n": 21
+      },
+      "measured two seeds": {
+       "geomean": 1.0311069216200455,
+       "lo": 1.0158929336148157,
+       "hi": 1.0453436496538242,
+       "ahead": 19,
+       "n": 21
+      }
+     },
+     "math": {
+      "measured seed 0": {
+       "geomean": 1.0335672392565138,
+       "lo": 1.0057769020613168,
+       "hi": 1.0573414072657168,
+       "ahead": 8,
+       "n": 10
+      },
+      "same text seed 0": {
+       "geomean": 1.0134720263746022,
+       "lo": 1.010984199715816,
+       "hi": 1.0169961866041017,
+       "ahead": 10,
+       "n": 10,
+       "both_texts_n": 10
+      },
+      "measured seed 1": {
+       "geomean": 1.0209272130608924,
+       "lo": 0.9918390262772131,
+       "hi": 1.0564214530270841,
+       "ahead": 6,
+       "n": 10
+      },
+      "same text seed 1": {
+       "geomean": 1.0134616023836533,
+       "lo": 1.010230510702382,
+       "hi": 1.017035661697248,
+       "ahead": 10,
+       "n": 10,
+       "both_texts_n": 10
+      },
+      "measured two seeds": {
+       "geomean": 1.0272277844203754,
+       "lo": 1.0172593630153304,
+       "hi": 1.0367731748856597,
+       "ahead": 9,
+       "n": 10
+      }
+     },
+     "code": {
+      "measured seed 0": {
+       "geomean": 1.0512503552416421,
+       "lo": 1.0251857025469666,
+       "hi": 1.0762588842790373,
+       "ahead": 10,
+       "n": 11
+      },
+      "same text seed 0": {
+       "geomean": 1.0328146321279834,
+       "lo": 1.0284020568870906,
+       "hi": 1.0370593105106183,
+       "ahead": 11,
+       "n": 11,
+       "both_texts_n": 11
+      },
+      "measured seed 1": {
+       "geomean": 1.0183041451553647,
+       "lo": 0.981509785165052,
+       "hi": 1.0556533215075845,
+       "ahead": 8,
+       "n": 11
+      },
+      "same text seed 1": {
+       "geomean": 1.033076037510876,
+       "lo": 1.028187662425123,
+       "hi": 1.0373531175540291,
+       "ahead": 11,
+       "n": 11,
+       "both_texts_n": 11
+      },
+      "measured two seeds": {
+       "geomean": 1.034646120341933,
+       "lo": 1.0063301333637353,
+       "hi": 1.0597336342876043,
+       "ahead": 10,
+       "n": 11
+      }
+     }
+    },
+    "verdict_basis": "two seeds",
+    "verdict": "pass"
+   },
+   {
+    "adaptive": "adaptive:mg_gate_h100@L10lc",
+    "baseline": "copy:m7",
+    "baseline_kind": "rule-chosen fixed",
+    "named": "arm fixed before eval2 ran; chosen as headline after eval2 (post hoc)",
+    "splits": {
+     "all": {
+      "measured seed 0": {
+       "geomean": 1.0315338679509753,
+       "lo": 0.9902670862452232,
+       "hi": 1.0691857332240773,
+       "ahead": 14,
+       "n": 21
+      },
+      "same text seed 0": {
+       "geomean": 1.021211214045258,
+       "lo": 0.9820667860914517,
+       "hi": 1.0584643311189066,
+       "ahead": 12,
+       "n": 21,
+       "both_texts_n": 21
+      },
+      "measured seed 1": {
+       "geomean": 1.0326238670427068,
+       "lo": 0.9817859989888065,
+       "hi": 1.0779024421726922,
+       "ahead": 14,
+       "n": 21
+      },
+      "same text seed 1": {
+       "geomean": 1.0216352205080406,
+       "lo": 0.9831222573233009,
+       "hi": 1.05865398217735,
+       "ahead": 14,
+       "n": 21,
+       "both_texts_n": 21
+      },
+      "measured two seeds": {
+       "geomean": 1.0320787236006066,
+       "lo": 0.9878955954313898,
+       "hi": 1.0708768589775854,
+       "ahead": 14,
+       "n": 21
+      }
+     },
+     "math": {
+      "measured seed 0": {
+       "geomean": 1.066067371814631,
+       "lo": 1.0220261265330255,
+       "hi": 1.1059747954652395,
+       "ahead": 9,
+       "n": 10
+      },
+      "same text seed 0": {
+       "geomean": 1.0578457643234818,
+       "lo": 0.9979318718714237,
+       "hi": 1.1043286638311849,
+       "ahead": 9,
+       "n": 10,
+       "both_texts_n": 10
+      },
+      "measured seed 1": {
+       "geomean": 1.0780923465711083,
+       "lo": 1.0334506913938661,
+       "hi": 1.1210333584666847,
+       "ahead": 9,
+       "n": 10
+      },
+      "same text seed 1": {
+       "geomean": 1.0548542667173721,
+       "lo": 1.0008342372457995,
+       "hi": 1.105683616868297,
+       "ahead": 9,
+       "n": 10,
+       "both_texts_n": 10
+      },
+      "measured two seeds": {
+       "geomean": 1.0720629993067246,
+       "lo": 1.0291381628884955,
+       "hi": 1.1104761472395859,
+       "ahead": 9,
+       "n": 10
+      }
+     },
+     "code": {
+      "measured seed 0": {
+       "geomean": 1.0011114696838845,
+       "lo": 0.9370618360837668,
+       "hi": 1.0605177806365933,
+       "ahead": 5,
+       "n": 11
+      },
+      "same text seed 0": {
+       "geomean": 0.9890091829896649,
+       "lo": 0.9442393464672675,
+       "hi": 1.0379455481657078,
+       "ahead": 3,
+       "n": 11,
+       "both_texts_n": 11
+      },
+      "measured seed 1": {
+       "geomean": 0.9929550966877779,
+       "lo": 0.9147990807206295,
+       "hi": 1.0652842854221447,
+       "ahead": 5,
+       "n": 11
+      },
+      "same text seed 1": {
+       "geomean": 0.9923447522379568,
+       "lo": 0.9421337525167819,
+       "hi": 1.0435547995597019,
+       "ahead": 5,
+       "n": 11,
+       "both_texts_n": 11
+      },
+      "measured two seeds": {
+       "geomean": 0.9970249426043487,
+       "lo": 0.9276407271158528,
+       "hi": 1.0581571106082892,
+       "ahead": 5,
+       "n": 11
+      }
+     }
+    },
+    "verdict_basis": "two seeds",
+    "verdict": "fail"
+   },
+   {
+    "adaptive": "adaptive:mg_gate_h100@L10lc",
+    "baseline": "three:L10lc:7:2:15",
+    "baseline_kind": "fixed three-level, same drafter",
+    "named": "arm fixed before eval2 ran; chosen as headline after eval2 (post hoc)",
+    "splits": {
+     "all": {
+      "measured seed 0": {
+       "geomean": 1.023195482481463,
+       "lo": 1.003112866068517,
+       "hi": 1.043185618781915,
+       "ahead": 17,
+       "n": 21
+      },
+      "same text seed 0": {
+       "geomean": 1.0250816966350451,
+       "lo": 1.021389188330794,
+       "hi": 1.029311861438465,
+       "ahead": 21,
+       "n": 21,
+       "both_texts_n": 21
+      },
+      "measured seed 1": {
+       "geomean": 1.020767354140726,
+       "lo": 0.9910586705363693,
+       "hi": 1.04607232621337,
+       "ahead": 16,
+       "n": 21
+      },
+      "same text seed 1": {
+       "geomean": 1.0243335645954388,
+       "lo": 1.0206435850282374,
+       "hi": 1.0275587696200106,
+       "ahead": 21,
+       "n": 21,
+       "both_texts_n": 21
+      },
+      "measured two seeds": {
+       "geomean": 1.021980697186276,
+       "lo": 0.9996752621515528,
+       "hi": 1.0396805164902778,
+       "ahead": 18,
+       "n": 21
+      }
+     },
+     "math": {
+      "measured seed 0": {
+       "geomean": 1.0370077288933621,
+       "lo": 1.0090597831935053,
+       "hi": 1.0695708565924429,
+       "ahead": 8,
+       "n": 10
+      },
+      "same text seed 0": {
+       "geomean": 1.0209856376885857,
+       "lo": 1.0164641866936868,
+       "hi": 1.0262854332092513,
+       "ahead": 10,
+       "n": 10,
+       "both_texts_n": 10
+      },
+      "measured seed 1": {
+       "geomean": 1.0386984189589712,
+       "lo": 1.004397189264508,
+       "hi": 1.0693149257650623,
+       "ahead": 9,
+       "n": 10
+      },
+      "same text seed 1": {
+       "geomean": 1.0196157903181886,
+       "lo": 1.0151962150673297,
+       "hi": 1.0244166294450288,
+       "ahead": 10,
+       "n": 10,
+       "both_texts_n": 10
+      },
+      "measured two seeds": {
+       "geomean": 1.0378527296537639,
+       "lo": 1.018916972948923,
+       "hi": 1.0580187266116556,
+       "ahead": 9,
+       "n": 10
+      }
+     },
+     "code": {
+      "measured seed 0": {
+       "geomean": 1.0107986027579834,
+       "lo": 0.9823089353220124,
+       "hi": 1.0322109220471702,
+       "ahead": 9,
+       "n": 11
+      },
+      "same text seed 0": {
+       "geomean": 1.0288196447616194,
+       "lo": 1.0238435879271197,
+       "hi": 1.0339493850476684,
+       "ahead": 11,
+       "n": 11,
+       "both_texts_n": 11
+      },
+      "measured seed 1": {
+       "geomean": 1.0047351400552111,
+       "lo": 0.9609639546172984,
+       "hi": 1.038418243386705,
+       "ahead": 7,
+       "n": 11
+      },
+      "same text seed 1": {
+       "geomean": 1.0286413903411382,
+       "lo": 1.0248251247337352,
+       "hi": 1.0320851079329272,
+       "ahead": 11,
+       "n": 11,
+       "both_texts_n": 11
+      },
+      "measured two seeds": {
+       "geomean": 1.0077623111178817,
+       "lo": 0.972980490855707,
+       "hi": 1.0333535302052854,
+       "ahead": 9,
+       "n": 11
+      }
+     }
+    },
+    "verdict_basis": "two seeds",
+    "verdict": "fail"
+   },
+   {
+    "adaptive": "adaptive:thr_h100",
+    "baseline": "copy:m7",
+    "baseline_kind": "rule-chosen fixed",
+    "named": "fitted on tuning; the H100 table named before any held-out run (cap)",
+    "splits": {
+     "all": {
+      "measured seed 0": {
+       "geomean": 1.026797304046542,
+       "lo": 0.997134707254512,
+       "hi": 1.0603108456356884,
+       "ahead": 15,
+       "n": 21
+      },
+      "same text seed 0": {
+       "geomean": 1.0026723446159125,
+       "lo": 0.997960071305494,
+       "hi": 1.007149350093892,
+       "ahead": 12,
+       "n": 21,
+       "both_texts_n": 21
+      },
+      "measured seed 1": null,
+      "same text seed 1": null,
+      "measured two seeds": null
+     },
+     "math": {
+      "measured seed 0": {
+       "geomean": 1.0252567807238884,
+       "lo": 0.99960136025663,
+       "hi": 1.0536111284329248,
+       "ahead": 8,
+       "n": 10
+      },
+      "same text seed 0": {
+       "geomean": 1.00603337049869,
+       "lo": 1.001579420839178,
+       "hi": 1.0104975627633521,
+       "ahead": 7,
+       "n": 10,
+       "both_texts_n": 10
+      },
+      "measured seed 1": null,
+      "same text seed 1": null,
+      "measured two seeds": null
+     },
+     "code": {
+      "measured seed 0": {
+       "geomean": 1.0281997883694738,
+       "lo": 0.977572428299508,
+       "hi": 1.0861178571495915,
+       "ahead": 7,
+       "n": 11
+      },
+      "same text seed 0": {
+       "geomean": 0.9996266114827161,
+       "lo": 0.9926183054739578,
+       "hi": 1.0060097713232186,
+       "ahead": 5,
+       "n": 11,
+       "both_texts_n": 11
+      },
+      "measured seed 1": null,
+      "same text seed 1": null,
+      "measured two seeds": null
+     }
+    },
+    "verdict_basis": "seed 0",
+    "verdict": "fail"
+   },
+   {
+    "adaptive": "adaptive:thr_h100",
+    "baseline": "three:L10:7:2:15",
+    "baseline_kind": "fixed three-level, same drafter",
+    "named": "fitted on tuning; the H100 table named before any held-out run (cap)",
+    "splits": {
+     "all": {
+      "measured seed 0": {
+       "geomean": 1.083525386002352,
+       "lo": 1.019012404451882,
+       "hi": 1.1509190039932418,
+       "ahead": 14,
+       "n": 21
+      },
+      "same text seed 0": {
+       "geomean": 1.0458303509905589,
+       "lo": 0.9883089374872072,
+       "hi": 1.1058140349752117,
+       "ahead": 11,
+       "n": 21,
+       "both_texts_n": 21
+      },
+      "measured seed 1": null,
+      "same text seed 1": null,
+      "measured two seeds": null
+     },
+     "math": {
+      "measured seed 0": {
+       "geomean": 0.9664459985151423,
+       "lo": 0.9101426826524707,
+       "hi": 1.0348418463645748,
+       "ahead": 3,
+       "n": 10
+      },
+      "same text seed 0": {
+       "geomean": 0.9316085099657722,
+       "lo": 0.9007237324534351,
+       "hi": 0.9719254977067749,
+       "ahead": 1,
+       "n": 10,
+       "both_texts_n": 10
+      },
+      "measured seed 1": null,
+      "same text seed 1": null,
+      "measured two seeds": null
+     },
+     "code": {
+      "measured seed 0": {
+       "geomean": 1.2022254237157712,
+       "lo": 1.1512983353658375,
+       "hi": 1.258391288316139,
+       "ahead": 11,
+       "n": 11
+      },
+      "same text seed 0": {
+       "geomean": 1.1617772624186775,
+       "lo": 1.104977126130557,
+       "hi": 1.2208413041187915,
+       "ahead": 10,
+       "n": 11,
+       "both_texts_n": 11
+      },
+      "measured seed 1": null,
+      "same text seed 1": null,
+      "measured two seeds": null
+     }
+    },
+    "verdict_basis": "seed 0",
+    "verdict": "pass"
+   },
+   {
+    "adaptive": "adaptive:thr_h100@L10lc",
+    "baseline": "copy:m7",
+    "baseline_kind": "rule-chosen fixed",
+    "named": "arm fixed before eval2 ran",
+    "splits": {
+     "all": {
+      "measured seed 0": {
+       "geomean": 1.0576474647734644,
+       "lo": 1.0199665170490364,
+       "hi": 1.1048174283288643,
+       "ahead": 14,
+       "n": 21
+      },
+      "same text seed 0": {
+       "geomean": 1.0079479086361287,
+       "lo": 1.0024949803367016,
+       "hi": 1.0137491058766537,
+       "ahead": 14,
+       "n": 21,
+       "both_texts_n": 21
+      },
+      "measured seed 1": null,
+      "same text seed 1": null,
+      "measured two seeds": null
+     },
+     "math": {
+      "measured seed 0": {
+       "geomean": 1.0317818201554685,
+       "lo": 1.0069129582557328,
+       "hi": 1.0576557992120854,
+       "ahead": 7,
+       "n": 10
+      },
+      "same text seed 0": {
+       "geomean": 1.0049739516232037,
+       "lo": 0.9994077328973847,
+       "hi": 1.0107317890326337,
+       "ahead": 6,
+       "n": 10,
+       "both_texts_n": 10
+      },
+      "measured seed 1": null,
+      "same text seed 1": null,
+      "measured two seeds": null
+     },
+     "code": {
+      "measured seed 0": {
+       "geomean": 1.0817239441400401,
+       "lo": 1.0108891711116936,
+       "hi": 1.1739263028816893,
+       "ahead": 7,
+       "n": 11
+      },
+      "same text seed 0": {
+       "geomean": 1.0106591421608229,
+       "lo": 1.002417293733172,
+       "hi": 1.0203243047302144,
+       "ahead": 8,
+       "n": 11,
+       "both_texts_n": 11
+      },
+      "measured seed 1": null,
+      "same text seed 1": null,
+      "measured two seeds": null
+     }
+    },
+    "verdict_basis": "seed 0",
+    "verdict": "pass"
+   },
+   {
+    "adaptive": "adaptive:thr_h100@L10lc",
+    "baseline": "three:L10lc:7:2:15",
+    "baseline_kind": "fixed three-level, same drafter",
+    "named": "arm fixed before eval2 ran",
+    "splits": {
+     "all": {
+      "measured seed 0": {
+       "geomean": 1.049097990513689,
+       "lo": 0.9988527007633083,
+       "hi": 1.1150803651114924,
+       "ahead": 12,
+       "n": 21
+      },
+      "same text seed 0": {
+       "geomean": 1.0207264808327756,
+       "lo": 0.9867846814889408,
+       "hi": 1.0615342657263809,
+       "ahead": 12,
+       "n": 21,
+       "both_texts_n": 21
+      },
+      "measured seed 1": null,
+      "same text seed 1": null,
+      "measured two seeds": null
+     },
+     "math": {
+      "measured seed 0": {
+       "geomean": 1.0036567578384985,
+       "lo": 0.9598874307426878,
+       "hi": 1.060783570854613,
+       "ahead": 4,
+       "n": 10
+      },
+      "same text seed 0": {
+       "geomean": 0.9790051246799714,
+       "lo": 0.9437934715887014,
+       "hi": 1.0302930656696099,
+       "ahead": 3,
+       "n": 10,
+       "both_texts_n": 10
+      },
+      "measured seed 1": null,
+      "same text seed 1": null,
+      "measured two seeds": null
+     },
+     "code": {
+      "measured seed 0": {
+       "geomean": 1.0921911139943945,
+       "lo": 1.0068303670508767,
+       "hi": 1.2104358429686572,
+       "ahead": 8,
+       "n": 11
+      },
+      "same text seed 0": {
+       "geomean": 1.060195909652717,
+       "lo": 1.0075743537841424,
+       "hi": 1.1214278978644214,
+       "ahead": 9,
+       "n": 11,
+       "both_texts_n": 11
+      },
+      "measured seed 1": null,
+      "same text seed 1": null,
+      "measured two seeds": null
+     }
+    },
+    "verdict_basis": "seed 0",
+    "verdict": "fail"
+   }
+  ]
+ },
+ "laptop": {
+  "rule_chosen_fixed": "three:base:3:2:7",
+  "sources": {
+   "seed 0": "model/out/prelim/heldout_m3pro.json"
+  },
+  "rows": [
+   {
+    "adaptive": "adaptive:mg_gate_m3pro",
+    "baseline": "three:base:3:2:7",
+    "baseline_kind": "rule-chosen fixed",
+    "named": "fitted on tuning before the laptop held-out runs",
+    "splits": {
+     "all": {
+      "measured seed 0": {
+       "geomean": 1.0612379998304817,
+       "lo": 1.0396682080172772,
+       "hi": 1.085542935517305,
+       "ahead": 16,
+       "n": 18
+      },
+      "same text seed 0": {
+       "geomean": 1.0584893934392998,
+       "lo": 1.0442934295873452,
+       "hi": 1.0779370739213003,
+       "ahead": 18,
+       "n": 18,
+       "both_texts_n": 18
+      }
+     },
+     "math": {
+      "measured seed 0": {
+       "geomean": 1.0381369828728197,
+       "lo": 1.0198272454804744,
+       "hi": 1.0563428638183114,
+       "ahead": 8,
+       "n": 9
+      },
+      "same text seed 0": {
+       "geomean": 1.0498578324269623,
+       "lo": 1.0395902384116598,
+       "hi": 1.0661698415763459,
+       "ahead": 9,
+       "n": 9,
+       "both_texts_n": 9
+      }
+     },
+     "code": {
+      "measured seed 0": {
+       "geomean": 1.0848530693585487,
+       "lo": 1.0494167924122566,
+       "hi": 1.1217405870411785,
+       "ahead": 8,
+       "n": 9
+      },
+      "same text seed 0": {
+       "geomean": 1.0671919201035653,
+       "lo": 1.0439644341507432,
+       "hi": 1.1014890416965257,
+       "ahead": 9,
+       "n": 9,
+       "both_texts_n": 9
+      }
+     }
+    },
+    "verdict_basis": "seed 0",
+    "verdict": "pass"
+   },
+   {
+    "adaptive": "adaptive:thr_m3pro",
+    "baseline": "three:base:3:2:7",
+    "baseline_kind": "rule-chosen fixed",
+    "named": "fitted on tuning before the laptop held-out runs",
+    "splits": {
+     "all": {
+      "measured seed 0": {
+       "geomean": 1.0390846140615937,
+       "lo": 1.0184742116438465,
+       "hi": 1.0625191086188346,
+       "ahead": 15,
+       "n": 18
+      },
+      "same text seed 0": {
+       "geomean": 1.0325712071222533,
+       "lo": 1.0156411155406693,
+       "hi": 1.0515984988011458,
+       "ahead": 15,
+       "n": 18,
+       "both_texts_n": 18
+      }
+     },
+     "math": {
+      "measured seed 0": {
+       "geomean": 1.0099104337848723,
+       "lo": 0.9920637565894265,
+       "hi": 1.0286070834164003,
+       "ahead": 6,
+       "n": 9
+      },
+      "same text seed 0": {
+       "geomean": 1.0148979594329925,
+       "lo": 0.999742732120172,
+       "hi": 1.0322956444728772,
+       "ahead": 6,
+       "n": 9,
+       "both_texts_n": 9
+      }
+     },
+     "code": {
+      "measured seed 0": {
+       "geomean": 1.0691015748130435,
+       "lo": 1.0444023041817705,
+       "hi": 1.1025832472008823,
+       "ahead": 9,
+       "n": 9
+      },
+      "same text seed 0": {
+       "geomean": 1.0505522135186656,
+       "lo": 1.0259065717544926,
+       "hi": 1.0811748932452447,
+       "ahead": 9,
+       "n": 9,
+       "both_texts_n": 9
+      }
+     }
+    },
+    "verdict_basis": "seed 0",
+    "verdict": "pass"
+   }
+  ]
+ }
+}

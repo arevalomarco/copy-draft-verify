@@ -1,0 +1,85 @@
+{
+ "fixed": "2026-12-13",
+ "rule": "tuning = AIME 2025 (Job A) + LiveCodeBench pool even indices after sorting by id; held-out = AIME 2024 test third (h100/decoder.py split_of) + LiveCodeBench odd indices; AIME 2024 train/val unused (distilled drafters saw train)",
+ "tuning": {
+  "math": [
+   "aime2025-0000",
+   "aime2025-0001",
+   "aime2025-0002",
+   "aime2025-0003",
+   "aime2025-0004",
+   "aime2025-0005",
+   "aime2025-0006",
+   "aime2025-0007",
+   "aime2025-0008",
+   "aime2025-0009"
+  ],
+  "code": [
+   "lcb-abc387_a",
+   "lcb-abc387_c",
+   "lcb-abc388_a",
+   "lcb-abc388_c",
+   "lcb-abc388_e",
+   "lcb-abc388_g",
+   "lcb_hard-0000",
+   "lcb_hard-0002",
+   "lcb_hard-0004",
+   "lcb_hard-0006",
+   "lcb_hard-0008"
+  ]
+ },
+ "heldout": {
+  "math": [
+   "aime-2024-I-10",
+   "aime-2024-I-13",
+   "aime-2024-I-1",
+   "aime-2024-I-4",
+   "aime-2024-I-7",
+   "aime-2024-II-10",
+   "aime-2024-II-13",
+   "aime-2024-II-1",
+   "aime-2024-II-4",
+   "aime-2024-II-7"
+  ],
+  "code": [
+   "lcb-abc387_b",
+   "lcb-abc387_f",
+   "lcb-abc388_b",
+   "lcb-abc388_d",
+   "lcb-abc388_f",
+   "lcb-abc389_d",
+   "lcb_hard-0001",
+   "lcb_hard-0003",
+   "lcb_hard-0005",
+   "lcb_hard-0007",
+   "lcb_hard-0009"
+  ]
+ },
+ "unused": [
+  "aime-2024-I-11",
+  "aime-2024-I-12",
+  "aime-2024-I-14",
+  "aime-2024-I-15",
+  "aime-2024-I-2",
+  "aime-2024-I-3",
+  "aime-2024-I-5",
+  "aime-2024-I-6",
+  "aime-2024-I-8",
+  "aime-2024-I-9",
+  "aime-2024-II-11",
+  "aime-2024-II-12",
+  "aime-2024-II-14",
+  "aime-2024-II-15",
+  "aime-2024-II-2",
+  "aime-2024-II-3",
+  "aime-2024-II-5",
+  "aime-2024-II-6",
+  "aime-2024-II-8",
+  "aime-2024-II-9"
+ ],
+ "sources": {
+  "aime2025-*, lcb_hard-*": "experiments/results/R/A/prompts.jsonl",
+  "aime-2024-*": "h100/data/aime30.json",
+  "lcb-abc*": "mlx/data/problems.json"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "copy": {
+  "id": "fixed_copy_m3pro",
+  "device": "m3pro",
+  "drafter": null,
+  "W": null,
+  "fitted_on": "tuning",
+  "L_edges": [],
+  "g_edges": [],
+  "acc_edges": [],
+  "table": [
+   [
+    [
+     [
+      2,
+      0,
+      2
+     ]
+    ]
+   ]
+  ]
+ },
+ "three": {
+  "id": "fixed_three_m3pro",
+  "device": "m3pro",
+  "drafter": "base",
+  "W": 1024,
+  "fitted_on": "tuning",
+  "L_edges": [],
+  "g_edges": [],
+  "acc_edges": [],
+  "table": [
+   [
+    [
+     [
+      3,
+      2,
+      7
+     ]
+    ]
+   ]
+  ]
+ }
+}

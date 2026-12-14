@@ -1,0 +1,62 @@
+{
+ "rows_differ": {
+  "adaptive_mg_gate_m3pro": {
+   "cycles": 9,
+   "decoder_rows": 496,
+   "replay_rows": 486
+  },
+  "adaptive_thr_m3pro": {
+   "cycles": 6,
+   "decoder_rows": 520,
+   "replay_rows": 515
+  }
+ },
+ "adaptive_mg_gate_m3pro": {
+  "first_diff_vs_plain": 393,
+  "decoder_matches_trace_to_first_diff": true,
+  "cycles_compared": 159,
+  "cycles_all_equal": false,
+  "first_mismatch": {
+   "i": 9,
+   "decoder": {
+    "pos": 622,
+    "accepted": 2,
+    "passes": 1,
+    "r": 2,
+    "n_copy": 3,
+    "mu_last": 2.7720108032226562
+   },
+   "replay": {
+    "pos": 622,
+    "accepted": 2,
+    "passes": 2,
+    "r": 3,
+    "n_copy": 6
+   }
+  }
+ },
+ "adaptive_thr_m3pro": {
+  "first_diff_vs_plain": 349,
+  "decoder_matches_trace_to_first_diff": true,
+  "cycles_compared": 145,
+  "cycles_all_equal": false,
+  "first_mismatch": {
+   "i": 126,
+   "decoder": {
+    "pos": 899,
+    "accepted": 3,
+    "passes": 2,
+    "r": 3,
+    "n_copy": 2,
+    "mu_last": null
+   },
+   "replay": {
+    "pos": 899,
+    "accepted": 2,
+    "passes": 2,
+    "r": 3,
+    "n_copy": 2
+   }
+  }
+ }
+}

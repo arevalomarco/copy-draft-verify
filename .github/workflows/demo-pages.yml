@@ -1,0 +1,36 @@
+# Publishes the demo replay (race.html + demo_data.js + gate_data.js) to GitHub Pages.
+name: Demo on Pages
+
+on:
+  push:
+    branches: [main]
+    paths: [mlx/demo/race.html, mlx/demo/demo_data.js, mlx/demo/gate_data.js, .github/workflows/demo-pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir _site
+          cp mlx/demo/race.html _site/index.html
+          cp mlx/demo/demo_data.js mlx/demo/gate_data.js _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

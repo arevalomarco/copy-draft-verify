@@ -1,0 +1,93 @@
+{
+ "id": "aime2025-0008_N16000",
+ "problem": "aime2025-0008",
+ "prefix_tokens": 16000,
+ "kind": "math",
+ "seed": 0,
+ "mlx": "0.32.5",
+ "N": 1500,
+ "plain_tok_s": 25.71233177924842,
+ "drafter": "L14",
+ "bits": 4,
+ "window": 1024,
+ "attn": "auto",
+ "layers": 14,
+ "plain_marks": [
+  39.60955862503033
+ ],
+ "runs": {
+  "copy_m2": {
+   "passes": 896,
+   "marks": [
+    32.263535082980525
+   ],
+   "tok_s": 30.526263912193517,
+   "speedup": 1.1852868089231878,
+   "N": 1500,
+   "first_diff_vs_plain": 724,
+   "speedup_vs_first_plain": 1.1872226982085796
+  },
+  "three_3:2:7": {
+   "cycles": 496,
+   "drafter_passes": 992,
+   "tentative": 1724,
+   "accepted": 1004,
+   "drafter_rows": 3993,
+   "target_rows": 2220,
+   "marks": [
+    26.55642674997216
+   ],
+   "tokens_per_cycle": 3.024193548387097,
+   "drafter_passes_per_cycle": 2.0,
+   "accepted_per_tentative": 0.5823665893271461,
+   "tok_s": 38.43442950045313,
+   "speedup": 1.4923484389184731,
+   "N": 1500,
+   "first_diff_vs_plain": 456,
+   "speedup_vs_first_plain": 1.4947858416898734
+  },
+  "three_3:2:3": {
+   "cycles": 605,
+   "drafter_passes": 1067,
+   "tentative": 1582,
+   "accepted": 895,
+   "drafter_rows": 2842,
+   "target_rows": 2187,
+   "marks": [
+    29.356701291981153
+   ],
+   "tokens_per_cycle": 2.479338842975207,
+   "drafter_passes_per_cycle": 1.7636363636363637,
+   "accepted_per_tentative": 0.565739570164349,
+   "tok_s": 34.61450543971138,
+   "speedup": 1.3440267965023198,
+   "N": 1500,
+   "first_diff_vs_plain": 456,
+   "speedup_vs_first_plain": 1.3462219504979946
+  },
+  "three_1:1:2": {
+   "cycles": 710,
+   "drafter_passes": 710,
+   "tentative": 1057,
+   "accepted": 790,
+   "drafter_rows": 1877,
+   "target_rows": 1767,
+   "marks": [
+    25.771895416022744
+   ],
+   "tokens_per_cycle": 2.112676056338028,
+   "drafter_passes_per_cycle": 1.0,
+   "accepted_per_tentative": 0.7473982970671712,
+   "tok_s": 38.36844750766271,
+   "speedup": 1.4897864619302013,
+   "N": 1500,
+   "first_diff_vs_plain": 1047,
+   "speedup_vs_first_plain": 1.4922196803103103
+  }
+ },
+ "plain_repeat_marks": [
+  39.45566587499343
+ ],
+ "plain_repeat_tok_s": 25.79632196157249,
+ "plain_drift": 1.0032665330801254
+}

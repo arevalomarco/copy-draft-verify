@@ -1,0 +1,4448 @@
+{
+ "args": {
+  "what": "train",
+  "run_dir": "$HOME/ss/runs/dist",
+  "tgt_dir": "$HOME/orcd/scratch/ss/distill/dist/targets",
+  "ckpt_dir": "$HOME/orcd/scratch/ss/distill/dist/ckpt",
+  "init": "$HOME/ss/code-dist/h100/drafters/L10",
+  "window": 1024,
+  "batch": 8,
+  "accum": 2,
+  "lr": 2e-05,
+  "warmup": 50,
+  "minutes": 80.0,
+  "max_steps": 8000,
+  "calib_steps": 30,
+  "eval_every": 400,
+  "eval_frac": 0.05,
+  "stop_after": 0,
+  "seed": 0,
+  "device": null
+ },
+ "data": {
+  "train_traces": 585,
+  "train_tokens": 6174377,
+  "train_by_kind": {
+   "math": 3954417,
+   "code": 2219960
+  },
+  "train_long_tokens": 2469132,
+  "val_traces": 21,
+  "val_tokens": 321689
+ },
+ "best": 0.66455,
+ "best_step": 800,
+ "total": 8000,
+ "evals": [
+  {
+   "step": 0,
+   "val_score": 0.641,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.65,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6432,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.639,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6364,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.6414,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.572,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.5565,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.5707,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.5766,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.5705,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.7142,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.7208,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.7112,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.7035,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.7114,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.7261635000871536
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6995385992700227
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.7198099511680085
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.7209052729818012
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6929355474247115
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.732135216089003
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.6625069949636262
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7621507396102372
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7337481837134373
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6852104119877765
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.5240128068303095
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.5447868345482659
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.45164960182025027
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6231101511879049
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.5965445749827228
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.5511599511599512
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.5797157456309846
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5181687884664025
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.6279441453566622
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.5874524714828897
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.5145452876938607
+    }
+   ],
+   "eval_s": 5.6
+  },
+  {
+   "step": 400,
+   "val_score": 0.6576,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6479,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6771,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6489,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6587,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.6578,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.6002,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6523,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.6184,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6415,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.6298,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6871,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.6992,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6811,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6779,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6853,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.6921736099006449
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6750912471592866
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.6913026263692754
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.6867942137190854
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6523360540388404
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.709456568249893
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.6410184667039731
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7367339751115285
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7182070882557331
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6582231876587754
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6061899679829242
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6272365805168986
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.5460750853242321
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6715712742980562
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.6428933425478001
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6256410256410256
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.6222250848039848
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5909282522552904
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.6416554508748318
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6702983328458614
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.6033311920712122
+    }
+   ],
+   "eval_s": 5.0
+  },
+  {
+   "step": 800,
+   "val_score": 0.6645,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6538,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6849,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6557,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6659,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.6647,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.6114,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6612,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.6275,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6525,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.64,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6887,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.7061,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6855,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6809,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6891,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.6895590029632211
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6790854624337167
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.6959218688135146
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.690853943070462
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6526175063326766
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7135216089002995
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.6390039171796307
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7422517022775299
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7255354096910733
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6629358271050403
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6104589114194237
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6366246962668434
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.5790671217292378
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6895248380129589
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.6595254549642939
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6453601953601954
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.6199063935763666
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5974201163476941
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.6479222745625841
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6841912840011699
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.6144810498302286
+    }
+   ],
+   "eval_s": 5.0
+  },
+  {
+   "step": 1200,
+   "val_score": 0.6607,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6521,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6806,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6515,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6612,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.6609,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.6071,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6583,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.6223,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6461,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.635,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6891,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.7006,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6823,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6781,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6864,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.6926965312881297
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6773638179188761
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.694470106902468
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.6878208119458703
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6540247678018576
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7150192554557124
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.634247341913822
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.737614463489082
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.724714132288837
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6561245904053606
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.624332977588047
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6333664678595096
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.5756541524459613
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6825053995680346
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.6565307532826538
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6443833943833944
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.6135085233371979
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5943006491864092
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.6413610363391655
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6731500438724773
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.6088831788565661
+    }
+   ],
+   "eval_s": 5.0
+  },
+  {
+   "step": 1600,
+   "val_score": 0.6617,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6554,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6806,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6542,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6602,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.6619,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.6098,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6575,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.6234,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6442,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.6349,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.693,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.7012,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6867,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.678,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6884,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.6991458950671082
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6836306039528958
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.7033126567242972
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.6911339244050396
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6539544047283985
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7225074882327771
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.6310016787912703
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7439539798074666
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.724271905995325
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.655866867935643
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6318036286019211
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6350231941683234
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.5790671217292378
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6854751619870411
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.6550103662750518
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6451159951159952
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.6115333419210787
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.59219290110446
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.638164535666218
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6746855805791167
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.6122327246031017
+    }
+   ],
+   "eval_s": 5.0
+  },
+  {
+   "step": 2000,
+   "val_score": 0.6614,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6549,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6816,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.653,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6599,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.6616,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.609,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6554,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.6209,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6422,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.633,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6928,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.705,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6868,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6799,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6898,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.6989715879379467
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6810137042903381
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.7013329813910518
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.6918805412972469
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6525471432592176
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7150192554557124
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.6336877448237269
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7454214604367222
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7281255922673574
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6602113324251684
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6446104589114194
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6320963110227523
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.5870307167235495
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6858801295896328
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.6530753282653766
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.641941391941392
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.6104169350337069
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5882303347103954
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.6373654104979811
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6741737350102369
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.6084702211617876
+    }
+   ],
+   "eval_s": 5.0
+  },
+  {
+   "step": 2400,
+   "val_score": 0.6569,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6517,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6744,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6495,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6552,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.657,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.6052,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6486,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.6188,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6373,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.6287,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.69,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.6975,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6819,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6752,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.685,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.6979257451629771
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.680325046484402
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.6943381285469183
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.6849743350443304
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.650295524908528
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7199400941377835
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.6254616675993285
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7458323550129138
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7220291869353718
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6520010308898788
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6456776947705443
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6315992931301082
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.5915813424345847
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6789956803455723
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.646210550564386
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6375457875457875
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.6068100820129675
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5869656858612259
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.6266403095558546
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6705908160280784
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.6076443057722309
+    }
+   ],
+   "eval_s": 4.9
+  },
+  {
+   "step": 2800,
+   "val_score": 0.6522,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6484,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6703,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6437,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6503,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.6524,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.5986,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6455,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.6095,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6323,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.6227,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6895,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.6926,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6799,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6705,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6818,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.695485445354715
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6758487707458164
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.6938102151247195
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.6799813345776948
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6489586265128061
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7188703465982028
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.6224398433128148
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7444822728339986
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7228504643376081
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6429071094584147
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6360725720384205
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6264634415727856
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.5984072810011376
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6744060475161987
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.6415111725408892
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.631074481074481
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.5998969470565503
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5756681561419779
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.6199949528936743
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6670810178414741
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.6022299715518032
+    }
+   ],
+   "eval_s": 4.9
+  },
+  {
+   "step": 3200,
+   "val_score": 0.6516,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6468,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6698,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.646,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6482,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.6517,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.5979,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6447,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.6127,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6307,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.6225,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6871,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.6923,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6813,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6678,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6806,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.6979257451629771
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6759865023070036
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.6934142800580705
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.679841343910406
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6493104418801013
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7139495079161318
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.6163961947397874
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7413712138999765
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7226925263756396
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6419130370752182
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6339381003201707
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6262425447316103
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.6006825938566553
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6761609071274298
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.6429394148813637
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6343101343101343
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.5977929494611189
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.578028833993761
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.6191117092866757
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6643755484059667
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.600532256584381
+    }
+   ],
+   "eval_s": 4.9
+  },
+  {
+   "step": 3600,
+   "val_score": 0.6484,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6436,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6672,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6423,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6452,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.6486,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.594,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6414,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.6084,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6275,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.6189,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6845,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.6903,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6783,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6649,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6779,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.695485445354715
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6752978445010674
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.6891909726804804
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.6781147923471769
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.645933014354067
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7124518613607189
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.6098489087856743
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7420756046020193
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7216501358266473
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6366481351938441
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6360725720384205
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6212171415948752
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.5949943117178612
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6675215982721382
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.638055747523612
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6313186813186813
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.5953025033277513
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5773543546075373
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.6162096231493943
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6601345422638198
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.5973203634027714
+    }
+   ],
+   "eval_s": 4.9
+  },
+  {
+   "step": 4000,
+   "val_score": 0.6458,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6413,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6635,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6407,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6424,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.646,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.5915,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6404,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.6058,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6254,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.6168,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6823,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.6841,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6777,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6615,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6748,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.6925222241589681
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6749535155980994
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.6872112973472351
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.6746616892207186
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6439628482972136
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7135216089002995
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.610576385002798
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7400211317210613
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7152062669783309
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6313095983211222
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6339381003201707
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6188977247625359
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.6097838452787259
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6645518358531317
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.6355217691776088
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6283882783882784
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.5965047876679977
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.569935081359076
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.6143590174966352
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6559666569172272
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.5963567954482886
+    }
+   ],
+   "eval_s": 4.9
+  },
+  {
+   "step": 4400,
+   "val_score": 0.6447,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6405,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6635,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6387,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.641,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.6449,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.5894,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6394,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.6028,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6236,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.6148,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6826,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.6851,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6765,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6606,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6746,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.695485445354715
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.67116589766545
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.6856275570806388
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.6741483901073262
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6429777652687869
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7171587505348738
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.6100727476217124
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7421343038271895
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7150483290163624
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6311991458341004
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6382070437566703
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6177380163463663
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.6040955631399317
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6594222462203023
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.6364892881824464
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6249084249084249
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.5939714028081927
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5677430233538487
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.6104054508748318
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6569903480549868
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.5937872809030008
+    }
+   ],
+   "eval_s": 4.9
+  },
+  {
+   "step": 4800,
+   "val_score": 0.6438,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6398,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6616,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6376,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6405,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.644,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.5884,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6362,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.6018,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6242,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.614,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6822,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.6843,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6756,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6588,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6735,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.6947882168380687
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6709593003236691
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.6913026263692754
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.67246850209986
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.645933014354067
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7120239623448866
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.6068270844991606
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7416647100258277
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7136584749510392
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6283273811715328
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6371398078975453
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6155842721449083
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.6006825938566553
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6618520518358532
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.633678875835061
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.624969474969475
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.5930696895530079
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5657195851951775
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.6097325033647375
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6541386370283708
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.5964026796365972
+    }
+   ],
+   "eval_s": 4.9
+  },
+  {
+   "step": 5200,
+   "val_score": 0.6424,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6397,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6603,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6358,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6389,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.6427,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.5862,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6351,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.5994,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6219,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.6119,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6837,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.6829,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6744,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.658,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.673,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.6984486665504619
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6721988843743544
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.6849676653028903
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.6717685487634157
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6413594145792288
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.714377406931964
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.6045327364297706
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7430147922047429
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7160907195653547
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6263024189094658
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6467449306296692
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.614866357411089
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.6040955631399317
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6610421166306696
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.6325270674959687
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6260683760683761
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.5912662630426382
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5624314981873366
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.605400403768506
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6515062883884176
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.5918142608057263
+    }
+   ],
+   "eval_s": 4.9
+  },
+  {
+   "step": 5600,
+   "val_score": 0.6392,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6363,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6578,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6334,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.635,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.6395,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.5842,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6338,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.5955,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6185,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.6091,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6793,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.6792,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6735,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6534,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6694,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.6926965312881297
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6719922870325735
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.6849676653028903
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.6696220251983201
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6400225161835069
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7051775780915703
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.6006155567991046
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.738142756515614
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7113209931139048
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6213320569934833
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6339381003201707
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6113320079522863
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.602957906712173
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6565874730021598
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.6272287491361438
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6193528693528694
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.591137446863326
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5585532417165501
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.6050218707940781
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6498245100906698
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.5903459667798476
+    }
+   ],
+   "eval_s": 4.9
+  },
+  {
+   "step": 6000,
+   "val_score": 0.6376,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6355,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6546,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6312,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6339,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.6378,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.5822,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6305,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.594,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6176,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.6074,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6794,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.6762,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6705,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6522,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6678,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.6965312881296845
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6699263136147648
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.6835159033918438
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.6657956136257582
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6389670700816211
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.707744972186564
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.5987129266927812
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.738142756515614
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7100259018257629
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.618202569861198
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6424759871931697
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6087916942787718
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.6006825938566553
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6536177105831533
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.628703063810182
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6206349206349207
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.587917042380523
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5593963409493298
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.598250336473755
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.647045919859608
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.5901165458383041
+    }
+   ],
+   "eval_s": 4.9
+  },
+  {
+   "step": 6400,
+   "val_score": 0.6366,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.634,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.654,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6311,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6324,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.6368,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.5811,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6283,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.5933,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6158,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.6059,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6776,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.6769,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6712,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.651,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6673,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.6923479170298065
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6668273534880518
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.6823280981918965
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.666028931404573
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6374190824655221
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7064612751390672
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.598041410184667
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7388471472176568
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7102786025649125
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6185339273222635
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6382070437566703
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6069692953390766
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.6075085324232082
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6538876889848813
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.6255701451278507
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6197802197802198
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.585383657520718
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5593120310260518
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.5990915208613729
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6482158525884761
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.5855281270074333
+    }
+   ],
+   "eval_s": 4.9
+  },
+  {
+   "step": 6800,
+   "val_score": 0.6344,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6322,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6515,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6281,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6307,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.6346,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.5788,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.626,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.5904,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6137,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.6036,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6763,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.6744,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6679,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6497,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6653,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.6914763813839986
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6685489980028924
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.679160617658704
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.6647690153989734
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6341823810864059
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7056054771074026
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.5938444320089535
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7365578774360179
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.707625244803841
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6168403225212621
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6371398078975453
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6053125690302629
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.6075085324232082
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6492980561555075
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.6235890347846118
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6181318681318682
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.5825497015758513
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5567827333277127
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.5959791386271871
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6438286048552209
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.58493163255942
+    }
+   ],
+   "eval_s": 4.9
+  },
+  {
+   "step": 7200,
+   "val_score": 0.6358,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6334,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6538,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6294,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6315,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.6359,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.5798,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6294,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.5923,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6148,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.6053,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6776,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.6756,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6687,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6502,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6662,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.6918249956423218
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6683424006611115
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.6802164445031015
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.666028931404573
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6362229102167183
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7073170731707317
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.5964185786233912
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7356773890584645
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7081306462821404
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6179080298958065
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6328708644610459
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6068036227081953
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.6052332195676906
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6552375809935205
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.623865468785994
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6216117216117216
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.5845678217184078
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5571199730208245
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.5985868102288021
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6448522959929804
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.5858034321372855
+    }
+   ],
+   "eval_s": 4.9
+  },
+  {
+   "step": 7600,
+   "val_score": 0.6338,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6319,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6511,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.6276,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6296,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.634,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.5784,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6257,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.5894,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6123,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.6026,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6761,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.6738,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6679,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6491,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6649,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.691302074254837
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6675848770745817
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.6796885310809028
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.664162389174055
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.634323107233324
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7041078305519898
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.5956351426972579
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7352664944822729
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7070566681407543
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6160671551121093
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6392742796157951
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6036558427214491
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.6052332195676906
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6534827213822895
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.6204561161022806
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6174603174603175
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.5825926403022886
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5549279150155974
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.5946332436069987
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6436823632641123
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.5842433697347894
+    }
+   ],
+   "eval_s": 4.9
+  },
+  {
+   "step": 8000,
+   "val_score": 0.6328,
+   "val": {
+    "all|0-4K": {
+     "accept": 0.6311,
+     "positions": 72353,
+     "problems": 21
+    },
+    "all|16-32K": {
+     "accept": 0.6506,
+     "positions": 64339,
+     "problems": 11
+    },
+    "all|4-8K": {
+     "accept": 0.626,
+     "positions": 71339,
+     "problems": 19
+    },
+    "all|8-16K": {
+     "accept": 0.6287,
+     "positions": 113658,
+     "problems": 15
+    },
+    "all|all": {
+     "accept": 0.633,
+     "positions": 321689,
+     "problems": 21
+    },
+    "code|0-4K": {
+     "accept": 0.5769,
+     "positions": 32677,
+     "problems": 11
+    },
+    "code|16-32K": {
+     "accept": 0.6254,
+     "positions": 30375,
+     "problems": 6
+    },
+    "code|4-8K": {
+     "accept": 0.5883,
+     "positions": 36673,
+     "problems": 9
+    },
+    "code|8-16K": {
+     "accept": 0.6122,
+     "positions": 60088,
+     "problems": 8
+    },
+    "code|all": {
+     "accept": 0.602,
+     "positions": 159813,
+     "problems": 11
+    },
+    "math|0-4K": {
+     "accept": 0.6758,
+     "positions": 39676,
+     "problems": 10
+    },
+    "math|16-32K": {
+     "accept": 0.6732,
+     "positions": 33964,
+     "problems": 5
+    },
+    "math|4-8K": {
+     "accept": 0.6659,
+     "positions": 34666,
+     "problems": 10
+    },
+    "math|8-16K": {
+     "accept": 0.6472,
+     "positions": 53570,
+     "problems": 7
+    },
+    "math|all": {
+     "accept": 0.6637,
+     "positions": 161876,
+     "problems": 10
+    }
+   },
+   "per_problem": [
+    {
+     "id": "aime2025-0000",
+     "kind": "math",
+     "n": 5737,
+     "accept": 0.6909534599965138
+    },
+    {
+     "id": "aime2025-0001",
+     "kind": "math",
+     "n": 14521,
+     "accept": 0.6677226086357689
+    },
+    {
+     "id": "aime2025-0002",
+     "kind": "math",
+     "n": 7577,
+     "accept": 0.6783687475254059
+    },
+    {
+     "id": "aime2025-0003",
+     "kind": "math",
+     "n": 21430,
+     "accept": 0.6611759216052263
+    },
+    {
+     "id": "aime2025-0004",
+     "kind": "math",
+     "n": 14212,
+     "accept": 0.6346749226006192
+    },
+    {
+     "id": "aime2025-0005",
+     "kind": "math",
+     "n": 4674,
+     "accept": 0.7058194266153188
+    },
+    {
+     "id": "aime2025-0006",
+     "kind": "math",
+     "n": 17870,
+     "accept": 0.5929490766648013
+    },
+    {
+     "id": "aime2025-0007",
+     "kind": "math",
+     "n": 17036,
+     "accept": 0.7355012913829537
+    },
+    {
+     "id": "aime2025-0008",
+     "kind": "math",
+     "n": 31658,
+     "accept": 0.7063933287004864
+    },
+    {
+     "id": "aime2025-0009",
+     "kind": "math",
+     "n": 27161,
+     "accept": 0.6133058429365634
+    },
+    {
+     "id": "lcb-abc387_a",
+     "kind": "code",
+     "n": 937,
+     "accept": 0.6403415154749199
+    },
+    {
+     "id": "lcb-abc387_c",
+     "kind": "code",
+     "n": 18108,
+     "accept": 0.6024961343052795
+    },
+    {
+     "id": "lcb-abc388_a",
+     "kind": "code",
+     "n": 879,
+     "accept": 0.6006825938566553
+    },
+    {
+     "id": "lcb-abc388_c",
+     "kind": "code",
+     "n": 7408,
+     "accept": 0.6525377969762419
+    },
+    {
+     "id": "lcb-abc388_e",
+     "kind": "code",
+     "n": 21705,
+     "accept": 0.6218382861091915
+    },
+    {
+     "id": "lcb-abc388_g",
+     "kind": "code",
+     "n": 16380,
+     "accept": 0.6188034188034188
+    },
+    {
+     "id": "lcb_hard-0000",
+     "kind": "code",
+     "n": 23289,
+     "accept": 0.579758684357422
+    },
+    {
+     "id": "lcb_hard-0002",
+     "kind": "code",
+     "n": 11861,
+     "accept": 0.5520613776241463
+    },
+    {
+     "id": "lcb_hard-0004",
+     "kind": "code",
+     "n": 23776,
+     "accept": 0.5925302826379543
+    },
+    {
+     "id": "lcb_hard-0006",
+     "kind": "code",
+     "n": 13676,
+     "accept": 0.6439017256507751
+    },
+    {
+     "id": "lcb_hard-0008",
+     "kind": "code",
+     "n": 21794,
+     "accept": 0.5852987060658897
+    }
+   ],
+   "eval_s": 4.9
+  }
+ ]
+}

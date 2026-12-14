@@ -1,0 +1,146 @@
+[
+ {
+  "id": "aime-2024-II-4",
+  "kind": "math",
+  "source": "Maxwell-Jia/AIME_2024 train row 0",
+  "text": "Let $x,y$ and $z$ be positive real numbers that satisfy the following system of equations: \n\\[\\log_2\\left({x \\over yz}\\right) = {1 \\over 2}\\]\n\\[\\log_2\\left({y \\over xz}\\right) = {1 \\over 3}\\]\n\\[\\log_2\\left({z \\over xy}\\right) = {1 \\over 4}\\]\nThen the value of $\\left|\\log_2(x^4y^3z^2)\\right|$ is $\\tfrac{m}{n}$ where $m$ and $n$ are relatively prime positive integers. Find $m+n$."
+ },
+ {
+  "id": "aime-2024-II-12",
+  "kind": "math",
+  "source": "Maxwell-Jia/AIME_2024 train row 1",
+  "text": "Let $O(0,0), A(\\tfrac{1}{2}, 0),$ and $B(0, \\tfrac{\\sqrt{3}}{2})$ be points in the coordinate plane. Let $\\mathcal{F}$ be the family of segments $\\overline{PQ}$ of unit length lying in the first quadrant with $P$ on the $x$-axis and $Q$ on the $y$-axis. There is a unique point $C$ on $\\overline{AB}$, distinct from $A$ and $B$, that does not belong to any segment from $\\mathcal{F}$ other than $\\overline{AB}$. Then $OC^2 = \\tfrac{p}{q}$, where $p$ and $q$ are relatively prime positive integers. Find $p + q$."
+ },
+ {
+  "id": "aime-2024-I-4",
+  "kind": "math",
+  "source": "Maxwell-Jia/AIME_2024 train row 2",
+  "text": "Jen enters a lottery by picking $4$ distinct numbers from $S=\\{1,2,3,\\cdots,9,10\\}.$ $4$ numbers are randomly chosen from $S.$ She wins a prize if at least two of her numbers were $2$ of the randomly chosen numbers, and wins the grand prize if all four of her numbers were the randomly chosen numbers. The probability of her winning the grand prize given that she won a prize is $\\tfrac{m}{n}$ where $m$ and $n$ are relatively prime positive integers. Find $m+n$."
+ },
+ {
+  "id": "aime-2024-I-3",
+  "kind": "math",
+  "source": "Maxwell-Jia/AIME_2024 train row 3",
+  "text": "Alice and Bob play the following game. A stack of $n$ tokens lies before them. The players take turns with Alice going first. On each turn, the player removes either $1$ token or $4$ tokens from the stack. Whoever removes the last token wins. Find the number of positive integers $n$ less than or equal to $2024$ for which there exists a strategy for Bob that guarantees that Bob will win the game regardless of Alice's play."
+ },
+ {
+  "id": "aime-2024-I-8",
+  "kind": "math",
+  "source": "Maxwell-Jia/AIME_2024 train row 4",
+  "text": "Eight circles of radius $34$ are sequentially tangent, and two of the circles are tangent to $AB$ and $BC$ of triangle $ABC$, respectively. $2024$ circles of radius $1$ can be arranged in the same manner. The inradius of triangle $ABC$ can be expressed as $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$."
+ },
+ {
+  "id": "aime-2024-I-12",
+  "kind": "math",
+  "source": "Maxwell-Jia/AIME_2024 train row 5",
+  "text": "Define $f(x)=|| x|-\\tfrac{1}{2}|$ and $g(x)=|| x|-\\tfrac{1}{4}|$. Find the number of intersections of the graphs of \\[y=4 g(f(\\sin (2 \\pi x))) \\quad\\text{ and }\\quad x=4 g(f(\\cos (3 \\pi y))).\\]"
+ },
+ {
+  "id": "aime-2024-I-11",
+  "kind": "math",
+  "source": "Maxwell-Jia/AIME_2024 train row 6",
+  "text": "Each vertex of a regular octagon is independently colored either red or blue with equal probability. The probability that the octagon can then be rotated so that all of the blue vertices end up at positions where there were originally red vertices is $\\tfrac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. What is $m+n$?"
+ },
+ {
+  "id": "aime-2024-II-11",
+  "kind": "math",
+  "source": "Maxwell-Jia/AIME_2024 train row 7",
+  "text": "Find the number of triples of nonnegative integers $(a,b,c)$ satisfying $a + b + c = 300$ and \\[a^2b + a^2c + b^2a + b^2c + c^2a + c^2b = 6,000,000.\\]"
+ },
+ {
+  "id": "aime-2024-I-2",
+  "kind": "math",
+  "source": "Maxwell-Jia/AIME_2024 train row 8",
+  "text": "There exist real numbers $x$ and $y$, both greater than 1, such that $\\log_x\\left(y^x\\right)=\\log_y\\left(x^{4y}\\right)=10$. Find $xy$."
+ },
+ {
+  "id": "aime-2024-II-6",
+  "kind": "math",
+  "source": "Maxwell-Jia/AIME_2024 train row 9",
+  "text": "Alice chooses a set $A$ of positive integers. Then Bob lists all finite nonempty sets $B$ of positive integers with the property that the maximum element of $B$ belongs to $A$. Bob's list has 2024 sets. Find the sum of the elements of A."
+ },
+ {
+  "id": "aime-2024-I-7",
+  "kind": "math",
+  "source": "Maxwell-Jia/AIME_2024 train row 10",
+  "text": "Find the largest possible real part of \\[(75+117i)z + \\frac{96+144i}{z}\\] where $z$ is a complex number with $|z|=4$."
+ },
+ {
+  "id": "aime-2024-II-3",
+  "kind": "math",
+  "source": "Maxwell-Jia/AIME_2024 train row 11",
+  "text": "Find the number of ways to place a digit in each cell of a 2x3 grid so that the sum of the two numbers formed by reading left to right is $999$, and the sum of the three numbers formed by reading top to bottom is $99$. The grid below is an example of such an arrangement because $8+991=999$ and $9+9+81=99$.\n\n\\[\\begin{array}{|c|c|c|} \\hline 0 & 0 & 8 \\\\ \\hline 9 & 9 & 1 \\\\ \\hline \\end{array}\\]"
+ },
+ {
+  "id": "lcb-abc387_b",
+  "kind": "code",
+  "source": "livecodebench/code_generation_lite test6.jsonl line 0",
+  "text": "Among the 81 integers that appear in the 9-by-9 multiplication table, find the sum of those that are not X.\n\nThere is a grid of size 9 by 9.\r\nEach cell of the grid contains an integer: the cell at the i-th row from the top and the j-th column from the left contains i \\times j.\r\nYou are given an integer X. Among the 81 integers written in this grid, find the sum of those that are not X. If the same value appears in multiple cells, add it for each cell.\n\nInput\n\nThe input is given from Standard Input in the following format:\nX\n\nOutput\n\nPrint the sum of the integers that are not X among the 81 integers written in the grid.\n\nConstraints\n\n\n- X is an integer between 1 and 81, inclusive.\n\nSample Input 1\n\n1\n\nSample Output 1\n\n2024\r\n\nThe only cell with 1 in the grid is the cell at the 1st row from the top and 1st column from the left. Summing all integers that are not 1 yields 2024.\n\nSample Input 2\n\n11\n\nSample Output 2\n\n2025\r\n\nThere is no cell containing 11 in the grid. Thus, the answer is 2025, the sum of all 81 integers.\n\nSample Input 3\n\n24\n\nSample Output 3\n\n1929\n\nWrite a complete Python solution to this problem."
+ },
+ {
+  "id": "lcb-abc387_f",
+  "kind": "code",
+  "source": "livecodebench/code_generation_lite test6.jsonl line 1",
+  "text": "You are given positive integers N, M, and a sequence A = (A_1, A_2, \\dots, A_N) of length N, each element being an integer between 1 and N, inclusive.\nFind the number, modulo 998244353, of sequences x = (x_1, x_2, \\dots, x_N) of length N, each element being an integer between 1 and M, inclusive, that satisfy the following condition:\n\n- x_i \\leq x_{A_i} for every i (1 \\leq i \\leq N).\n\nInput\n\nThe input is given from Standard Input in the following format:\nN M\r\nA_1 A_2 \\dots A_N\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 1 \\leq N, M \\leq 2025\n- 1 \\leq A_i \\leq N\n- All input values are integers.\n\nSample Input 1\n\n3 3\r\n2 1 1\n\nSample Output 1\n\n6\r\n\nThe sequences x=(1,1,1),(2,2,1),(2,2,2),(3,3,1),(3,3,2),(3,3,3) satisfy the condition.\n\nSample Input 2\n\n4 9\r\n1 1 1 1\n\nSample Output 2\n\n2025\n\nSample Input 3\n\n10 5\r\n9 4 5 5 4 2 1 5 7 2\n\nSample Output 3\n\n10010\n\nWrite a complete Python solution to this problem."
+ },
+ {
+  "id": "lcb-abc387_a",
+  "kind": "code",
+  "source": "livecodebench/code_generation_lite test6.jsonl line 2",
+  "text": "You are given two positive integers A and B.\nOutput the square of A + B.\n\nInput\n\nThe input is given from Standard Input in the following format:\nA B\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 1 \\leq A,B \\leq 2025\n- All input values are integers.\n\nSample Input 1\n\n20 25\n\nSample Output 1\n\n2025\r\n\n(20+25)^2=2025.\n\nSample Input 2\n\n30 25\n\nSample Output 2\n\n3025\n\nSample Input 3\n\n45 11\n\nSample Output 3\n\n3136\n\nSample Input 4\n\n2025 1111\n\nSample Output 4\n\n9834496\n\nWrite a complete Python solution to this problem."
+ },
+ {
+  "id": "lcb-abc387_c",
+  "kind": "code",
+  "source": "livecodebench/code_generation_lite test6.jsonl line 3",
+  "text": "A positive integer not less than 10 whose top digit (the most significant digit) in decimal representation is strictly larger than every other digit in that number is called a Snake number.\nFor example, 31 and 201 are Snake numbers, but 35 and 202 are not.\nFind how many Snake numbers exist between L and R, inclusive.\n\nInput\n\nThe input is given from Standard Input in the following format:\nL R\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 10 \\leq L \\leq R \\leq 10^{18}\n- All input values are integers.\n\nSample Input 1\n\n97 210\n\nSample Output 1\n\n6\n\nThe Snake numbers between 97 and 210, inclusive, are 97, 98, 100, 200, 201, and 210: there are six.\n\nSample Input 2\n\n1000 9999\n\nSample Output 2\n\n2025\n\nSample Input 3\n\n252509054433933519 760713016476190692\n\nSample Output 3\n\n221852052834757\n\nWrite a complete Python solution to this problem."
+ },
+ {
+  "id": "lcb-abc388_d",
+  "kind": "code",
+  "source": "livecodebench/code_generation_lite test6.jsonl line 4",
+  "text": "On a certain planet, there are N aliens, all of whom are minors.\nThe i-th alien currently has A_i stones, and will become an adult exactly i years later.\nWhen someone becomes an adult on this planet, every adult who has at least one stone gives exactly one stone as a congratulatory gift to the alien who has just become an adult.\nFind how many stones each alien will have after N years.\nAssume that no new aliens will be born in the future.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\r\nA_1 A_2 \\ldots A_N\n\nOutput\n\nLet B_i be the number of stones owned by the i-th alien after N years. Print B_1, B_2, \\ldots, B_N in this order, separated by spaces.\n\nConstraints\n\n\n- 1 \\leq N \\leq 5 \\times 10^5\n- 0 \\leq A_i \\leq 5 \\times 10^5\n- All input values are integers.\n\nSample Input 1\n\n4\r\n5 0 9 3\n\nSample Output 1\n\n2 0 10 5\r\n\nLet C_i be the number of stones that the i-th alien has at a given time.\nInitially, (C_1, C_2, C_3, C_4) = (5, 0, 9, 3).\nAfter 1 year, (C_1, C_2, C_3, C_4) = (5, 0, 9, 3).\nAfter 2 years, (C_1, C_2, C_3, C_4) = (4, 1, 9, 3).\nAfter 3 years, (C_1, C_2, C_3, C_4) = (3, 0, 11, 3).\nAfter 4 years, (C_1, C_2, C_3, C_4) = (2, 0, 10, 5).\n\nSample Input 2\n\n5\r\n4 6 7 2 5\n\nSample Output 2\n\n0 4 7 4 9\n\nSample Input 3\n\n10\r\n2 9 1 2 0 4 6 7 1 5\n\nSample Output 3\n\n0 2 0 0 0 4 7 10 4 10\n\nWrite a complete Python solution to this problem."
+ },
+ {
+  "id": "lcb-abc388_b",
+  "kind": "code",
+  "source": "livecodebench/code_generation_lite test6.jsonl line 5",
+  "text": "There are N snakes.\nInitially, the thickness of the i-th snake is T_i, and its length is L_i.\nThe weight of a snake is defined as the product of its thickness and length.\nFor each integer k satisfying 1 \\leq k \\leq D, find the weight of the heaviest snake when every snake's length has increased by k.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN D\r\nT_1 L_1\r\nT_2 L_2\r\n\\vdots\r\nT_N L_N\n\nOutput\n\nPrint D lines. The k-th line should contain the weight of the heaviest snake when every snake's length has increased by k.\n\nConstraints\n\n\n- 1 \\leq N, D \\leq 100\n- 1 \\leq T_i, L_i \\leq 100\n- All input values are integers.\n\nSample Input 1\n\n4 3\r\n3 3\r\n5 1\r\n2 4\r\n1 10\n\nSample Output 1\n\n12\r\n15\r\n20\r\n\nWhen every snake\u2019s length has increased by 1, the snakes' weights become 12, 10, 10, 11, so print 12 on the first line.\nWhen every snake\u2019s length has increased by 2, the snakes' weights become 15, 15, 12, 12, so print 15 on the second line.\nWhen every snake\u2019s length has increased by 3, the snakes' weights become 18, 20, 14, 13, so print 20 on the third line.\n\nSample Input 2\n\n1 4\r\n100 100\n\nSample Output 2\n\n10100\r\n10200\r\n10300\r\n10400\n\nWrite a complete Python solution to this problem."
+ },
+ {
+  "id": "lcb-abc388_g",
+  "kind": "code",
+  "source": "livecodebench/code_generation_lite test6.jsonl line 6",
+  "text": "There are N mochi (rice cakes), arranged in ascending order of size.\r\nThe size of the i-th mochi (1\\leq i\\leq N) is A_i.\nGiven two mochi A and B, with sizes a and b respectively, you can make one kagamimochi (a stacked rice cake) by placing mochi A on top of mochi B if and only if a is at most half of b.\nYou are given Q integer pairs. Let (L_i, R_i) be the i-th pair (1\\leq i\\leq Q), and solve the following problem for each i:\n\nUsing only the R_i - L_i + 1 mochi from the L_i-th to the R_i-th, how many kagamimochi can you make simultaneously?  \nMore precisely, find the maximum non-negative integer K such that:\n\n- Out of the R_i - L_i + 1 mochi from the L_i-th to the R_i-th, choose 2K mochi and form K pairs. For each pair, place one mochi on top of the other, to make K kagamimochi.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\r\nA_1 A_2 \\dotsc A_N\r\nQ\r\nL_1 R_1\r\nL_2 R_2\r\n\\vdots\r\nL_Q R_Q\n\nOutput\n\nPrint Q lines. The i-th line (1\\leq i\\leq Q) should contain the answer to the i-th query.\n\nConstraints\n\n\n- 2 \\leq N \\leq 2 \\times 10^5\n- 1 \\leq A_i \\leq 10^9 \\ (1 \\leq i \\leq N)\n- A_i \\leq A_{i+1} \\ (1 \\leq i < N)\n- 1 \\leq Q \\leq 2 \\times 10^5\n- 1 \\leq L_i < R_i \\leq N \\ (1 \\leq i \\leq Q)\n- All input values are integers.\n\nSample Input 1\n\n11\r\n1 1 2 3 4 4 7 10 11 12 20\r\n5\r\n2 5\r\n3 8\r\n7 11\r\n1 2\r\n1 11\n\nSample Output 1\n\n2\r\n3\r\n1\r\n0\r\n5\r\n\nThe answers to each query are as follows. One possible way to make the kagamimochi is given for each query.\n\n- The mochi sizes are (1, 2, 3, 4). You can make the two kagamimochi (1,3) and (2,4).\n- The mochi sizes are (2, 3, 4, 4, 7, 10). You can make the three kagamimochi (2,4), (3,7), and (4,10).\n- The mochi sizes are (7, 10, 11, 12, 20). You can make one kagamimochi (10,20).\n- The mochi sizes are (1, 1). You cannot make any kagamimochi.\n- The mochi sizes are (1, 1, 2, 3, 4, 4, 7, 10, 11, 12, 20). You can make five kagamimochi (1,2), (1,3), (4,10), (4,11), and (7,20).\n\nHence, print 2, 3, 1, 0, 5 in this order.\n\nSample Input 2\n\n24\r\n127 148 170 174 258 311 331 414 416 436 517 523 532 587 591 638 660 748 760 776 837 857 972 984\r\n15\r\n7 11\r\n8 9\r\n8 13\r\n12 15\r\n9 23\r\n1 17\r\n8 12\r\n1 5\r\n6 17\r\n3 7\r\n12 19\r\n13 18\r\n7 22\r\n1 12\r\n14 15\n\nSample Output 2\n\n0\r\n0\r\n0\r\n0\r\n2\r\n6\r\n0\r\n1\r\n1\r\n0\r\n0\r\n0\r\n3\r\n5\r\n0\n\nWrite a complete Python solution to this problem."
+ },
+ {
+  "id": "lcb-abc388_c",
+  "kind": "code",
+  "source": "livecodebench/code_generation_lite test6.jsonl line 7",
+  "text": "There are N mochi (rice cakes) arranged in ascending order of size.\r\nThe size of the i-th mochi (1 \\leq i \\leq N) is A_i.\nGiven two mochi A and B, with sizes a and b respectively, you can make one kagamimochi (a stacked rice cake) by placing mochi A on top of mochi B if and only if a is at most half of b.\nYou choose two mochi out of the N mochi, and place one on top of the other to form one kagamimochi.\nFind how many different kinds of kagamimochi can be made.\nTwo kagamimochi are distinguished if at least one of the mochi is different, even if the sizes of the mochi are the same.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\r\nA_1 A_2 \\cdots A_N\n\nOutput\n\nPrint the number of different kinds of kagamimochi that can be made.\n\nConstraints\n\n\n- 2 \\leq N \\leq 5 \\times 10^5\n- 1 \\leq A_i \\leq 10^9 \\ (1 \\leq i \\leq N)\n- A_i \\leq A_{i+1} \\ (1 \\leq i < N)\n- All input values are integers.\n\nSample Input 1\n\n6\r\n2 3 4 4 7 10\n\nSample Output 1\n\n8\r\n\nThe sizes of the given mochi are as follows:\n\nIn this case, you can make the following eight kinds of kagamimochi:\n\nNote that there are two kinds of kagamimochi where a mochi of size 4 is topped by a mochi of size 2, and two kinds where a mochi of size 10 is topped by a mochi of size 4.\n\nSample Input 2\n\n3\r\n387 388 389\n\nSample Output 2\n\n0\r\n\nIt is possible that you cannot make any kagamimochi.\n\nSample Input 3\n\n32\r\n1 2 4 5 8 10 12 16 19 25 33 40 50 64 87 101 149 175 202 211 278 314 355 405 412 420 442 481 512 582 600 641\n\nSample Output 3\n\n388\n\nWrite a complete Python solution to this problem."
+ },
+ {
+  "id": "lcb-abc388_a",
+  "kind": "code",
+  "source": "livecodebench/code_generation_lite test6.jsonl line 8",
+  "text": "You are given a string S. Here, the first character of S is an uppercase English letter, and the second and subsequent characters are lowercase English letters.\nPrint the string formed by concatenating the first character of S and UPC in this order.\n\nInput\n\nThe input is given from Standard Input in the following format:\nS\n\nOutput\n\nPrint the string formed by concatenating the first character of S and UPC in this order.\n\nConstraints\n\n\n- S is a string of length between 1 and 100, inclusive.\n- The first character of S is an uppercase English letter.\n- The second and subsequent characters of S are lowercase English letters.\n\nSample Input 1\n\nKyoto\n\nSample Output 1\n\nKUPC\r\n\nThe first character of Kyoto is K, so concatenate K and UPC, and print KUPC.\n\nSample Input 2\n\nTohoku\n\nSample Output 2\n\nTUPC\n\nWrite a complete Python solution to this problem."
+ },
+ {
+  "id": "lcb-abc388_f",
+  "kind": "code",
+  "source": "livecodebench/code_generation_lite test6.jsonl line 9",
+  "text": "There are N squares arranged in a row, labeled 1, 2, \\ldots, N from left to right.\nYou are given M pairs of integers (L_1, R_1), \\ldots, (L_M, R_M).\nA square j is defined to be bad if and only if there exists some i such that L_i \\leq j \\leq R_i.\nDetermine whether you can move from square 1 to square N by repeatedly performing the following action:\n\n- Let your current square be x. Choose an integer i that satisfies all of the following conditions, and move to square x + i.\n- A \\leq i \\leq B\n- x + i \\leq N\n- Square x + i is not bad.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN M A B\r\nL_1 R_1\r\nL_2 R_2\r\n\\vdots\r\nL_M R_M\n\nOutput\n\nIf it is possible to reach square N by repeating the action described in the problem statement, print Yes. Otherwise, print No.\n\nConstraints\n\n\n- 2 \\leq N \\leq 10^{12}\n- 0 \\leq M \\leq 2 \\times 10^4\n- 1 \\leq A \\leq B \\leq 20\n- 1 < L_i \\leq R_i < N \\ (1 \\leq i \\leq M)\n- R_i < L_{i+1} \\ (1 \\leq i \\leq M - 1)\n- All input values are integers.\n\nSample Input 1\n\n24 2 3 5\r\n7 8\r\n17 20\n\nSample Output 1\n\nYes\r\n\nYou can move to square N in this way: 1 \\to 6 \\to 9 \\to 12 \\to 16 \\to 21 \\to 24.\n\nSample Input 2\n\n30 1 5 8\r\n4 24\n\nSample Output 2\n\nNo\n\nSample Input 3\n\n100 4 10 11\r\n16 18\r\n39 42\r\n50 55\r\n93 99\n\nSample Output 3\n\nYes\n\nWrite a complete Python solution to this problem."
+ },
+ {
+  "id": "lcb-abc388_e",
+  "kind": "code",
+  "source": "livecodebench/code_generation_lite test6.jsonl line 10",
+  "text": "There are N mochi (rice cakes), arranged in ascending order of size.\r\nThe size of the i-th mochi (1\\leq i\\leq N) is A_i.\nGiven two mochi A and B, with sizes a and b respectively, you can make one kagamimochi (a stacked rice cake) by placing mochi A on top of mochi B if and only if a is at most half of b.\nFind how many kagamimochi can be made simultaneously.\nMore precisely, find the maximum non-negative integer K for which the following is possible:\n\n- From the N mochi, choose 2K of them to form K pairs. For each pair, place one mochi on top of the other, to make K kagamimochi.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\r\nA_1 A_2 \\dotsc A_N\n\nOutput\n\nPrint the maximum K such that K kagamimochi can be made simultaneously.\n\nConstraints\n\n\n- 2 \\leq N \\leq 5 \\times 10^5\n- 1 \\leq A_i \\leq 10^9 \\ (1 \\leq i \\leq N)\n- A_i \\leq A_{i+1} \\ (1 \\leq i < N)\n- All input values are integers.\n\nSample Input 1\n\n6\r\n2 3 4 4 7 10\n\nSample Output 1\n\n3\r\n\nThe sizes of the given mochi are as follows:\n\nIn this case, you can make the following three kagamimochi simultaneously:\n\nIt is not possible to make four or more kagamimochi from six mochi, so print 3.\n\nSample Input 2\n\n3\r\n387 388 389\n\nSample Output 2\n\n0\r\n\nIt is possible that you cannot make any kagamimochi.\n\nSample Input 3\n\n24\r\n307 321 330 339 349 392 422 430 477 481 488 537 541 571 575 602 614 660 669 678 712 723 785 792\n\nSample Output 3\n\n6\n\nWrite a complete Python solution to this problem."
+ },
+ {
+  "id": "lcb-abc389_d",
+  "kind": "code",
+  "source": "livecodebench/code_generation_lite test6.jsonl line 11",
+  "text": "On the two-dimensional coordinate plane, there is an infinite tiling of 1 \\times 1 squares.\nConsider drawing a circle of radius R centered at the center of one of these squares. How many of these squares are completely contained inside the circle?\nMore precisely, find the number of integer pairs (i,j) such that all four points (i+0.5,j+0.5), (i+0.5,j-0.5), (i-0.5,j+0.5), and (i-0.5,j-0.5) are at a distance of at most R from the origin.\n\nInput\n\nThe input is given from Standard Input in the following format:\nR\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 1 \\leq R \\leq 10^{6}\n- All input values are integers.\n\nSample Input 1\n\n2\n\nSample Output 1\n\n5\r\n\nThere are a total of five squares completely contained in the circle: the square whose center matches the circle\u2019s center, plus the four squares adjacent to it.\n\nSample Input 2\n\n4\n\nSample Output 2\n\n37\n\nSample Input 3\n\n26\n\nSample Output 3\n\n2025\n\nWrite a complete Python solution to this problem."
+ }
+]

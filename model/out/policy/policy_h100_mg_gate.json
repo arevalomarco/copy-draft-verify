@@ -1,0 +1,71 @@
+{
+ "id": "mg_gate_h100",
+ "device": "h100",
+ "drafter": "L10",
+ "W": 4096,
+ "fitted_on": "tuning",
+ "L_edges": [
+  2048,
+  4096,
+  8192,
+  16384
+ ],
+ "g_edges": [],
+ "acc_edges": [],
+ "table": [
+  [
+   [
+    [
+     7,
+     1,
+     15
+    ]
+   ]
+  ],
+  [
+   [
+    [
+     7,
+     1,
+     15
+    ]
+   ]
+  ],
+  [
+   [
+    [
+     7,
+     1,
+     15
+    ]
+   ]
+  ],
+  [
+   [
+    [
+     7,
+     1,
+     15
+    ]
+   ]
+  ],
+  [
+   [
+    [
+     7,
+     1,
+     15
+    ]
+   ]
+  ]
+ ],
+ "max_passes": 2,
+ "margin_stop": [
+  1.5127,
+  1.5127,
+  1.5127,
+  1.5127,
+  1.5127
+ ],
+ "note": "FORMATS 4b gate: 7 copies, 1 to 2 L10 W4096 passes, maxt 15; stop after pass 1 if the own token's margin < theta(L). Fit on 21 H100 tuning traces, node2900-calibrated costs, local fp32 margins."
+}

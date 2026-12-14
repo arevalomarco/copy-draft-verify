@@ -1,0 +1,11 @@
+{
+ "node": "laptop_heldout",
+ "grid": "mlx/out/superrun/cost_m3pro.json",
+ "offsets_ms": {
+  "v": 0.3364284582616506,
+  "plain": -0.32604051022033786,
+  "d_base": 1.334446712121462,
+  "d": 1.334446712121462
+ },
+ "arms": {}
+}

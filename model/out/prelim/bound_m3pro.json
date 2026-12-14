@@ -1,0 +1,275 @@
+{
+ "traces": "mlx/out/superrun/traces",
+ "cost": "mlx/out/superrun/cost_m3pro.json",
+ "mode": "table_ceil",
+ "problems": [
+  "aime2025-0000",
+  "aime2025-0001",
+  "aime2025-0002",
+  "aime2025-0003",
+  "aime2025-0004",
+  "aime2025-0005",
+  "aime2025-0006",
+  "aime2025-0007",
+  "aime2025-0008",
+  "aime2025-0009",
+  "lcb-abc387_a",
+  "lcb-abc387_c",
+  "lcb-abc388_a",
+  "lcb-abc388_c",
+  "lcb-abc388_e",
+  "lcb-abc388_g",
+  "lcb_hard-0000"
+ ],
+ "overall_best": "Action(m=7, passes=1, cap=7, drafter=('base', 1024), theta=None, max_passes=0, theta_copy=None)",
+ "bins": [
+  {
+   "Lc": 1024.0,
+   "fixed": "Action(m=3, passes=2, cap=7, drafter=('L14', 4096), theta=None, max_passes=0, theta_copy=None)",
+   "fixed_speedup": 1.6500975831436873,
+   "overall_speedup": 1.5610836529825252,
+   "schedule_gain": 1.057020602317561,
+   "families": {
+    "copy": {
+     "fixed": "Action(m=7, passes=0, cap=0, drafter=None, theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.5190051859124283,
+     "table_speedup": 1.560365621345212,
+     "table_gain": 1.0272286334611422,
+     "table_rate": 0.06806918961220108
+    },
+    "base_w1024": {
+     "fixed": "Action(m=3, passes=2, cap=7, drafter=('base', 1024), theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.5966537041948838,
+     "table_speedup": 1.6137590548131389,
+     "table_gain": 1.01071325020154,
+     "table_rate": 0.07039841790142823
+    },
+    "base_w256": {
+     "fixed": "Action(m=3, passes=2, cap=7, drafter=('base', 256), theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.5387167483129904,
+     "table_speedup": 1.5666930165322595,
+     "table_gain": 1.0181815582692144,
+     "table_rate": 0.068345215087799
+    },
+    "L14_w1024": {
+     "fixed": "Action(m=3, passes=2, cap=7, drafter=('L14', 1024), theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.608767814746058,
+     "table_speedup": 1.6322547824706655,
+     "table_gain": 1.0145993520689092,
+     "table_rate": 0.07120527315106544
+    }
+   },
+   "table_speedup": 1.6322547824706655,
+   "table_gain_over_fixed": 0.9891868209157494
+  },
+  {
+   "Lc": 3072.0,
+   "fixed": "Action(m=3, passes=1, cap=7, drafter=('L14', 1024), theta=None, max_passes=0, theta_copy=None)",
+   "fixed_speedup": 1.4637771310790193,
+   "overall_speedup": 1.4225083350549437,
+   "schedule_gain": 1.0290112859145262,
+   "families": {
+    "copy": {
+     "fixed": "Action(m=2, passes=0, cap=0, drafter=None, theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.344640908787001,
+     "table_speedup": 1.4017341368135547,
+     "table_gain": 1.0424598326984247,
+     "table_rate": 0.0588896651627809
+    },
+    "base_w1024": {
+     "fixed": "Action(m=3, passes=2, cap=7, drafter=('base', 1024), theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.4509660641577709,
+     "table_speedup": 1.479399006246832,
+     "table_gain": 1.0195958698079994,
+     "table_rate": 0.06215252224510445
+    },
+    "base_w256": {
+     "fixed": "Action(m=7, passes=1, cap=7, drafter=('base', 256), theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.4434979466509077,
+     "table_speedup": 1.4771156878500906,
+     "table_gain": 1.0232890814130913,
+     "table_rate": 0.06205659545534261
+    },
+    "L14_w1024": {
+     "fixed": "Action(m=3, passes=1, cap=7, drafter=('L14', 1024), theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.4637771310790193,
+     "table_speedup": 1.4917010263058497,
+     "table_gain": 1.0190766030114478,
+     "table_rate": 0.0626693548049137
+    }
+   },
+   "table_speedup": 1.4917010263058497,
+   "table_gain_over_fixed": 1.0190766030114478
+  },
+  {
+   "Lc": 6144.0,
+   "fixed": "Action(m=3, passes=2, cap=7, drafter=('base', 1024), theta=None, max_passes=0, theta_copy=None)",
+   "fixed_speedup": 1.457857927256401,
+   "overall_speedup": 1.4498938065039737,
+   "schedule_gain": 1.0054928993535261,
+   "families": {
+    "copy": {
+     "fixed": "Action(m=2, passes=0, cap=0, drafter=None, theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.2663284119994342,
+     "table_speedup": 1.3320984663945266,
+     "table_gain": 1.0519375967338889,
+     "table_rate": 0.04911742989220168
+    },
+    "base_w1024": {
+     "fixed": "Action(m=3, passes=2, cap=7, drafter=('base', 1024), theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.457857927256401,
+     "table_speedup": 1.4839313530964353,
+     "table_gain": 1.0178847508749382,
+     "table_rate": 0.05471584574211744
+    },
+    "base_w256": {
+     "fixed": "Action(m=7, passes=1, cap=7, drafter=('base', 256), theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.4385780486680766,
+     "table_speedup": 1.4625899062746421,
+     "table_gain": 1.0166913832925484,
+     "table_rate": 0.053928939184898175
+    },
+    "L14_w1024": {
+     "fixed": "Action(m=7, passes=1, cap=7, drafter=('L14', 1024), theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.452636669609866,
+     "table_speedup": 1.469969998414774,
+     "table_gain": 1.0119323222162382,
+     "table_rate": 0.054201059577973956
+    }
+   },
+   "table_speedup": 1.4839313530964353,
+   "table_gain_over_fixed": 1.0178847508749382
+  },
+  {
+   "Lc": 12288.0,
+   "fixed": "Action(m=7, passes=1, cap=7, drafter=('base', 1024), theta=None, max_passes=0, theta_copy=None)",
+   "fixed_speedup": 1.4504313292176805,
+   "overall_speedup": 1.4504313292176805,
+   "schedule_gain": 1.0,
+   "families": {
+    "copy": {
+     "fixed": "Action(m=1, passes=0, cap=0, drafter=None, theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.2230672705524084,
+     "table_speedup": 1.2622073761515717,
+     "table_gain": 1.0320015967572131,
+     "table_rate": 0.037186019265431094
+    },
+    "base_w1024": {
+     "fixed": "Action(m=7, passes=1, cap=7, drafter=('base', 1024), theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.4504313292176805,
+     "table_speedup": 1.4753838595137017,
+     "table_gain": 1.017203524078234,
+     "table_rate": 0.04346643321881071
+    },
+    "base_w256": {
+     "fixed": "Action(m=7, passes=1, cap=7, drafter=('base', 256), theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.4348798933264735,
+     "table_speedup": 1.4524016477276422,
+     "table_gain": 1.0122113038747431,
+     "table_rate": 0.04278935195119499
+    },
+    "L14_w1024": {
+     "fixed": "Action(m=7, passes=1, cap=7, drafter=('L14', 1024), theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.4255379985327372,
+     "table_speedup": 1.4365121974782111,
+     "table_gain": 1.0076982858098271,
+     "table_rate": 0.042321231249116714
+    }
+   },
+   "table_speedup": 1.4753838595137017,
+   "table_gain_over_fixed": 1.017203524078234
+  },
+  {
+   "Lc": 24576.0,
+   "fixed": "Action(m=7, passes=1, cap=7, drafter=('base', 1024), theta=None, max_passes=0, theta_copy=None)",
+   "fixed_speedup": 1.5169217224258555,
+   "overall_speedup": 1.5169217224258555,
+   "schedule_gain": 1.0,
+   "families": {
+    "copy": {
+     "fixed": "Action(m=1, passes=0, cap=0, drafter=None, theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.2573730424553229,
+     "table_speedup": 1.2697824169794687,
+     "table_gain": 1.009869286285885,
+     "table_rate": 0.026789141233313236
+    },
+    "base_w1024": {
+     "fixed": "Action(m=7, passes=1, cap=7, drafter=('base', 1024), theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.5169217224258555,
+     "table_speedup": 1.5298812908979211,
+     "table_gain": 1.0085433337003973,
+     "table_rate": 0.032276558112657075
+    },
+    "base_w256": {
+     "fixed": "Action(m=7, passes=1, cap=7, drafter=('base', 256), theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.4964722858265993,
+     "table_speedup": 1.505118602340714,
+     "table_gain": 1.0057777992923795,
+     "table_rate": 0.03175412911048709
+    },
+    "L14_w1024": {
+     "fixed": "Action(m=7, passes=1, cap=7, drafter=('L14', 1024), theta=None, max_passes=0, theta_copy=None)",
+     "fixed_speedup": 1.4648968827172089,
+     "table_speedup": 1.470631738228004,
+     "table_gain": 1.003914852696087,
+     "table_rate": 0.031026545029107892
+    }
+   },
+   "table_speedup": 1.5298812908979211,
+   "table_gain_over_fixed": 1.0085433337003973
+  }
+ ],
+ "answer_32k": {
+  "schedule_gain": 1.0035729038377519,
+  "table_gain_over_overall": 1.0147015028574675,
+  "table_gain_over_schedule": 1.0110889791635056
+ },
+ "matrix_speedup": [
+  [
+   1.6500975831436873,
+   1.4478299051157315,
+   1.3816838977538244,
+   1.3429226362978886,
+   1.3518583206417922
+  ],
+  [
+   1.5918907721297204,
+   1.4637771310790193,
+   1.4384780063629656,
+   1.4014502987129387,
+   1.4252452756496266
+  ],
+  [
+   1.5966537041948838,
+   1.4509660641577709,
+   1.457857927256401,
+   1.4464467486970607,
+   1.4853869042977081
+  ],
+  [
+   1.5610836529825252,
+   1.4225083350549437,
+   1.4498938065039737,
+   1.4504313292176805,
+   1.5169217224258555
+  ],
+  [
+   1.5610836529825252,
+   1.4225083350549437,
+   1.4498938065039737,
+   1.4504313292176805,
+   1.5169217224258555
+  ]
+ ],
+ "own_contexts": {
+  "best_fixed": "Action(m=3, passes=2, cap=7, drafter=('base', 1024), theta=None, max_passes=0, theta_copy=None)",
+  "speedup": 1.4775768244477412,
+  "by_bin_speedup": [
+   1.5966537041948838,
+   1.4509660641577709,
+   1.457857927256401,
+   1.4464467486970607,
+   1.4853869042977081
+  ]
+ }
+}

@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy, Draft, Verify: demo</title>
+<style>
+  :root {
+    --brand: #750014; --ink: #1b1b1b; --ink2: #4a4d52; --rule: #d9dadc; --panel: #f5f5f6;
+    --copy: #b7791f; --small: #2f6da8; --full: #3d4247; --three: #a31f34; --gate: #1d6b5a;
+    --serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--brand); color: var(--ink); font-family: var(--sans); display: flex; flex-direction: column; }
+  header { background: #fff; padding: 14px 28px 12px; display: flex; align-items: center; gap: 24px; }
+  header h1 { font-family: var(--serif); font-size: 30px; margin: 0; white-space: nowrap; }
+  .prompt { flex: 1; min-width: 0; color: var(--ink2); font-size: 16px; line-height: 1.35;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .prompt b { color: var(--ink); }
+  .controls { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  button { font: 600 16px var(--sans); padding: 9px 18px; border-radius: 8px; border: 2px solid var(--brand);
+    background: var(--brand); color: #fff; cursor: pointer; }
+  button.ghost { background: #fff; color: var(--brand); }
+  label { font-size: 14px; color: var(--ink2); display: flex; align-items: center; gap: 5px; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 18px 22px 12px; }
+  .lane { background: #fff; border-radius: 18px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .lane .top { padding: 16px 20px 12px; border-top: 10px solid var(--c); }
+  .lane h2 { font-family: var(--serif); font-size: 30px; margin: 0 0 2px; }
+  .lane .how { color: var(--ink2); font-size: 15px; min-height: 2.6em; line-height: 1.3; }
+  .stats { display: flex; align-items: baseline; gap: 14px; margin-top: 6px; }
+  .rate { font-family: var(--serif); font-weight: 700; font-size: 54px; line-height: 1; color: var(--c); font-variant-numeric: tabular-nums; }
+  .rate small { font: 400 17px var(--sans); color: var(--ink2); margin-left: 4px; }
+  .count { font-size: 16px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+  .badge { margin-left: auto; font: 700 22px var(--sans); color: #fff; background: var(--c); padding: 6px 12px; border-radius: 8px; visibility: hidden; }
+  .lane.done .badge { visibility: visible; }
+  .bar { height: 10px; background: var(--panel); border-radius: 5px; margin-top: 10px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--c); }
+  .mix { font-size: 14px; color: var(--ink2); margin-top: 8px; min-height: 1.3em; visibility: hidden; }
+  .lane.done .mix { visibility: visible; }
+  .text { flex: 1; min-height: 0; overflow: hidden; padding: 12px 20px 16px; background: var(--panel);
+    font-size: 17px; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
+    display: flex; flex-direction: column; justify-content: flex-end; }
+  .text div { flex: none; }
+  .text .c { background: rgba(183, 121, 31, .26); border-radius: 3px; }
+  .text .d { background: rgba(47, 109, 168, .22); border-radius: 3px; }
+  footer { color: #fff; font-size: 15px; padding: 0 26px 12px; display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+  .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+  footer .note { margin-left: auto; opacity: .85; }
+  .empty { color: #fff; font-size: 22px; padding: 60px; line-height: 1.5; }
+  code { font-family: ui-monospace, Menlo, monospace; background: rgba(255, 255, 255, .15); padding: 2px 6px; border-radius: 4px; }
+
+  /* tabs */
+  .tabs { display: flex; align-items: center; gap: 6px; padding: 8px 22px 0; color: #fff; }
+  .tabs .brand { font: 700 15px var(--serif); margin-right: 14px; opacity: .9; }
+  .tabs [role="tab"] { font: 600 15px var(--sans); padding: 7px 18px; border-radius: 8px 8px 0 0; border: 0;
+    background: rgba(255, 255, 255, .14); color: #fff; }
+  .tabs [role="tab"][aria-selected="true"] { background: #fff; color: var(--brand); }
+  .panel { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .panel[hidden] { display: none; }
+  :focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline-color: #1b1b1b; }
+  .tabs [role="tab"]:focus-visible { outline-color: #f2b705; }
+
+  /* gate tab */
+  #p-gate header h1 { font-size: 26px; }
+  #p-gate .controls { flex-wrap: wrap; justify-content: flex-end; }
+  #p-gate button { padding: 8px 14px; font-size: 15px; }
+  #p-gate main { grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .ref { grid-column: 1 / -1; background: #fff; border-radius: 14px; padding: 6px 20px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .ref .lbl { font-size: 15px; color: var(--ink2); white-space: nowrap; }
+  .ref .lbl b { color: var(--ink); }
+  .ref .track { flex: 1; min-width: 120px; height: 8px; background: var(--panel); border-radius: 4px; overflow: hidden; }
+  .ref .track i, #p-gate .bar i { display: block; height: 100%; width: 100%; background: var(--c, var(--full)); transform-origin: left; transform: scaleX(0); }
+  .ratio { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .ratio .big { font: 700 32px var(--serif); color: var(--gate); font-variant-numeric: tabular-nums; line-height: 1; }
+  .ratio .sub { font-size: 14px; color: var(--ink2); white-space: normal; max-width: 280px; line-height: 1.3; }
+  #p-gate .lane .top { padding: 10px 18px 10px; border-top-width: 8px; }
+  #p-gate .lane h2 { font-size: 24px; }
+  #p-gate .lane .how { font-size: 14px; min-height: 2.6em; }
+  #p-gate .stats { margin-top: 4px; }
+  #p-gate .rate { font-size: 38px; }
+  #p-gate .bar { margin-top: 8px; height: 8px; }
+  #p-gate .text { font-size: 16px; }
+  #p-gate .text .d { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: rgba(47, 109, 168, .85); }
+  .why { flex: none; height: 196px; border-top: 1px solid var(--rule); padding: 8px 16px 8px; background: #fff; overflow: hidden; }
+  .why .cap { font-size: 13px; color: var(--ink); line-height: 1.35; margin: 0 0 5px; }
+  .view { position: relative; height: 84px; overflow: hidden; background: var(--panel); border-radius: 8px; }
+  .view svg.marks { position: absolute; left: 0; top: 0; }
+  .view .thr { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--ink); }
+  .view .thr span { position: absolute; left: 4px; top: 3px; font-size: 11px; color: var(--ink2); line-height: 1.15; width: 46px; }
+  .view .axis { position: absolute; left: 4px; font-size: 12px; color: var(--ink2); background: var(--panel); padding: 0 3px; }
+  .view .band { position: absolute; left: 0; right: 0; top: 0; background: rgba(47, 109, 168, .07); }
+  .view .vin { position: absolute; left: 52px; right: 0; top: 0; bottom: 0; overflow: hidden; }
+  .mark { opacity: 0; transition: opacity .25s ease-out; }
+  .mark.on { opacity: 1; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .cmp th, .cmp td { padding: 3px 6px; border-bottom: 1px solid var(--rule); text-align: right; }
+  .cmp th[scope="row"] { text-align: left; font-weight: 400; color: var(--ink2); }
+  .cmp thead th { font-weight: 700; }
+  .cmp thead th:nth-child(2) { color: var(--three); } .cmp thead th:nth-child(3) { color: var(--gate); }
+  .keys { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; color: var(--ink2); margin-top: 5px; }
+  .keys svg { vertical-align: -2px; margin-right: 4px; }
+  #p-gate footer { line-height: 1.35; gap: 4px 22px; }
+  #p-gate footer .note { margin-left: 0; flex-basis: 100%; font-size: 13px; }
+  #p-gate main { padding-top: 12px; gap: 12px 18px; }
+  .key-d { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .mark { transition: none; } }
+
+  @media (max-width: 760px) {
+    html, body { height: auto; }
+    header { flex-wrap: wrap; padding: 12px 16px; gap: 10px; }
+    header h1, #p-gate header h1 { font-size: 22px; white-space: normal; }
+    .prompt { flex-basis: 100%; }
+    main, #p-gate main { grid-template-columns: 1fr; padding: 12px; gap: 12px; }
+    .lane .text { flex: none; height: 38vh; }
+    .why { height: auto; }
+    .lane h2, #p-gate .lane h2 { font-size: 22px; }
+    .rate, #p-gate .rate { font-size: 36px; }
+    .ratio .big { font-size: 32px; }
+    footer { padding: 0 14px 12px; }
+  }
+</style>
+</head>
+<body>
+<nav class="tabs" role="tablist" aria-label="Demo">
+  <span class="brand" aria-hidden="true">Copy, Draft, Verify</span>
+  <button role="tab" id="t-race" aria-controls="p-race" aria-selected="true">Race</button>
+  <button role="tab" id="t-gate" aria-controls="p-gate" aria-selected="false" tabindex="-1">Gate</button>
+</nav>
+
+<section class="panel" id="p-race" role="tabpanel" aria-labelledby="t-race">
+<header>
+  <h1>Same prompt, same model, three decoders</h1>
+  <div class="prompt" id="prompt"></div>
+  <div class="controls">
+    <label><input type="checkbox" id="loop"> loop</label>
+    <label>speed <select id="speed"><option value="1" selected>1×</option><option value="0.5">0.5×</option><option value="2">2×</option></select></label>
+    <button id="go">Start</button>
+  </div>
+</header>
+<main id="lanes"></main>
+<footer>
+  <span>Token written by:</span>
+  <span><i class="sw" style="background:rgba(183,121,31,.75)"></i>a copy of earlier text</span>
+  <span><i class="sw" style="background:rgba(47,109,168,.7)"></i>the small model</span>
+  <span><i class="sw" style="background:#f5f5f6"></i>the full model</span>
+  <span class="note" id="note"></span>
+</footer>
+</section>
+
+<section class="panel" id="p-gate" role="tabpanel" aria-labelledby="t-gate" hidden>
+<header>
+  <h1>The confidence gate</h1>
+  <div class="prompt" id="g-prompt"></div>
+  <div class="controls">
+    <label>speed <select id="g-speed"><option value="1" selected>1×</option><option value="0.5">0.5×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+    <button id="g-play">Play</button>
+    <button id="g-restart" class="ghost">Restart</button>
+    <button id="g-end" class="ghost">Jump to end</button>
+  </div>
+</header>
+<main id="g-main"></main>
+<footer>
+  <span>Token written by:</span>
+  <span><i class="sw" style="background:rgba(183,121,31,.75)"></i>a copy of earlier text</span>
+  <span><i class="sw" style="background:rgba(47,109,168,.7)"></i><span class="key-d" style="text-decoration-color:rgba(47,109,168,.9)">the small model (underlined)</span></span>
+  <span><i class="sw" style="background:#f5f5f6"></i>the full model</span>
+  <span class="note" id="g-note"></span>
+</footer>
+</section>
+
+<script src="demo_data.js"></script>
+<script src="gate_data.js"></script>
+<script>
+(function () {  // tabs: roving tabindex, arrow keys, #gate opens the Gate tab
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      const on = t === tab, p = document.getElementById(t.getAttribute("aria-controls"));
+      if (!on && !p.hidden) p.dispatchEvent(new Event("tabhide"));
+      t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; p.hidden = !on;
+    });
+    if (focus) tab.focus();
+    history.replaceState(null, "", tab.id === "t-gate" ? "#gate" : "#race");
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { select(t, false); });
+    t.addEventListener("keydown", function (e) {
+      const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (k === undefined) return;
+      e.preventDefault();
+      select(tabs[(k + tabs.length) % tabs.length], true);
+    });
+  });
+  function fromHash() { select(tabs[location.hash === "#gate" ? 1 : 0], false); }
+  window.addEventListener("hashchange", fromHash);
+  if (location.hash === "#gate") fromHash();
+})();
+
+// the key handler of each tab acts only while its panel is shown, and leaves keys on form controls and tabs alone
+function panelKey(id, e) {
+  if (document.getElementById(id).hidden) return false;
+  const t = e.target;
+  return !(t.matches && t.matches('input, select, textarea, [role="tab"]'));
+}
+
+(function () {
+  const D = window.DEMO;
+  const lanesEl = document.getElementById("lanes");
+  if (!D) {
+    lanesEl.outerHTML = '<div class="empty">No recording found. Run <code>zsh mlx/demo/record.sh</code> first: ' +
+      "it writes <code>demo_data.js</code> next to this page. Then reload.</div>";
+    return;
+  }
+  const CHIP = { applegpu_g15s: "an M3 Pro", applegpu_g13s: "an M1 Max" };
+  const COLOR = { plain: "var(--full)", copy: "var(--copy)", three: "var(--three)" };
+  const m = D.meta;
+  const promptEl = document.getElementById("prompt");
+  promptEl.innerHTML = "<b>Prompt.</b> ";
+  promptEl.appendChild(document.createTextNode(m.prompt));
+  promptEl.title = m.prompt;
+  document.getElementById("note").textContent =
+    "Replay at recorded speed. Each decoder ran alone on " + (CHIP[m.chip] || m.chip) +
+    " (Qwen3-4B, 4-bit, MLX " + m.mlx + ", T = 0.6), recorded " + m.recorded + ".";
+
+  const lanes = D.runs.map(function (r) {
+    const el = document.createElement("section");
+    el.className = "lane";
+    el.style.setProperty("--c", COLOR[r.key] || "var(--full)");
+    el.innerHTML =
+      '<div class="top"><h2></h2><div class="how"></div>' +
+      '<div class="stats"><div class="rate"><span>0</span><small>tokens/s</small></div>' +
+      '<div class="count"></div><div class="badge"></div></div>' +
+      '<div class="bar"><i></i></div><div class="mix"></div></div><div class="text"><div></div></div>';
+    el.querySelector("h2").textContent = r.name;
+    el.querySelector(".how").textContent = r.how;
+    const pct = function (x) { return Math.round(100 * x) + "%"; };
+    el.querySelector(".mix").textContent = r.key === "plain" ? "every token from the full model" :
+      pct(r.share.c) + " copies" + (r.share.d ? " · " + pct(r.share.d) + " small model" : "") + " · " + pct(r.share.f) + " full model";
+    el.querySelector(".badge").textContent = r.key === "plain" ? "baseline" : r.speedup.toFixed(2) + "× plain";
+    lanesEl.appendChild(el);
+    return { r: r, el: el, rate: el.querySelector(".rate span"), count: el.querySelector(".count"),
+      bar: el.querySelector(".bar i"), text: el.querySelector(".text div"), box: el.querySelector(".text"), shown: 0 };
+  });
+
+  function countAt(ev, t) {  // tokens written by time t (ms): events are [ms, cumulative tokens]
+    let lo = 0, hi = ev.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (ev[mid][0] <= t) lo = mid + 1; else hi = mid; }
+    return lo ? ev[lo - 1][1] : 0;
+  }
+
+  let t0 = 0, running = false, raf = 0, timer = 0;
+  const go = document.getElementById("go"), speedEl = document.getElementById("speed"), loopEl = document.getElementById("loop");
+
+  function reset() {
+    cancelAnimationFrame(raf); clearTimeout(timer); running = false;
+    lanes.forEach(function (L) {
+      L.shown = 0; L.text.textContent = ""; L.rate.textContent = "0"; L.bar.style.width = "0";
+      L.count.textContent = "0 / " + L.r.tokens + " tokens"; L.el.classList.remove("done");
+    });
+    go.textContent = "Start";
+  }
+
+  function frame(now) {
+    const speed = parseFloat(speedEl.value);
+    const t = (now - t0) * speed;
+    let all = true;
+    lanes.forEach(function (L) {
+      const r = L.r, n = countAt(r.events, t);
+      if (n > L.shown) {
+        const frag = document.createDocumentFragment();
+        for (let i = L.shown; i < n; i++) {
+          if (!r.pieces[i]) continue;
+          const s = document.createElement("span");
+          if (r.src[i] !== "f") s.className = r.src[i];
+          s.textContent = r.pieces[i];
+          frag.appendChild(s);
+        }
+        L.text.appendChild(frag);
+        L.shown = n;
+      }
+      const done = n >= r.tokens;
+      const secs = done ? r.seconds : t / 1000;
+      L.rate.textContent = done ? r.tok_s.toFixed(0) : (secs > 0.4 ? (n / secs).toFixed(0) : "0");
+      L.count.textContent = n + " / " + r.tokens + " tokens · " + secs.toFixed(1) + " s";
+      L.bar.style.width = (100 * n / r.tokens) + "%";
+      L.el.classList.toggle("done", done);
+      if (!done) all = false;
+    });
+    if (!all) { raf = requestAnimationFrame(frame); return; }
+    running = false; go.textContent = "Restart";
+    if (loopEl.checked) timer = setTimeout(startRun, 5000);
+  }
+
+  function startRun() { reset(); running = true; go.textContent = "Reset"; t0 = performance.now(); raf = requestAnimationFrame(frame); }
+  go.addEventListener("click", function () { if (running) reset(); else startRun(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.code === "Space" && panelKey("p-race", e)) { e.preventDefault(); go.click(); }
+  });
+  document.getElementById("p-race").addEventListener("tabhide", reset);
+  reset();
+})();
+
+(function () {  // Gate tab: fixed three levels vs the confidence gate, plain as a reference bar
+  const G = window.GATE;
+  const mainEl = document.getElementById("g-main");
+  if (!G) {
+    mainEl.outerHTML = '<div class="empty">No gate recording found. Run <code>zsh mlx/demo/record_gate.sh</code> first: ' +
+      "it writes <code>gate_data.js</code> next to this page. Then reload.</div>";
+    return;
+  }
+  const m = G.meta, by = {};
+  G.runs.forEach(function (r) { by[r.key] = r; });
+  const CHIP = { applegpu_g15s: "M3 Pro", applegpu_g13s: "M1 Max" };
+  const pct = function (x) { return Math.round(100 * x) + "%"; };
+  const fmt = function (x) { return x.toLocaleString("en-US"); };
+  const promptEl = document.getElementById("g-prompt");
+  promptEl.innerHTML = "<b></b> ";
+  promptEl.firstChild.textContent = "Prompt " + m.prompt_id + ".";
+  promptEl.appendChild(document.createTextNode(m.prompt));
+  promptEl.title = m.prompt;
+  const rep = m.report;
+  document.getElementById("g-note").textContent =
+    "Replay of one recorded run (" + m.recorded + ") on an " + (CHIP[m.chip] || m.chip) + " laptop: MLX " + m.mlx +
+    ", Qwen3-4B 4-bit, small model Qwen3-0.6B 4-bit, T = 0.6, problem " + m.prompt_id + ", cap " + fmt(m.cap) +
+    " tokens; each decoder ran alone and the page plays the timings back together. This recording: gate / fixed " +
+    m.ratio.toFixed(3) + "×. Report: " + rep.ratio.toFixed(3) + "× [" + rep.lo.toFixed(3) + ", " + rep.hi.toFixed(3) +
+    "] over " + rep.n + " held-out problems. The two lanes write the same text for the first " + fmt(m.same_until) +
+    " tokens; at the first near-tie the two decoders round differently, and their texts differ after it.";
+
+  mainEl.innerHTML =
+    '<div class="ref" style="--c:var(--full)"><span class="lbl"><b>Plain decoding</b> (reference): <span id="g-prate">0</span> tokens/s</span>' +
+    '<span class="track" aria-hidden="true"><i></i></span>' +
+    '<div class="ratio"><span class="lbl">gate / fixed</span><span class="big" id="g-ratio">–</span>' +
+    '<span class="sub">this recording; report ' + rep.ratio.toFixed(3) + '× [' + rep.lo.toFixed(3) + ', ' + rep.hi.toFixed(3) + '] on ' + rep.n + ' held-out problems</span></div></div>';
+  const ref = { r: by.plain, rate: document.getElementById("g-prate"), bar: mainEl.querySelector(".ref .track i") };
+  const ratioEl = document.getElementById("g-ratio");
+
+  // one-pass cycles sit below the threshold line at their logged stopping margin; two-pass cycles sit in the band
+  // above it: the rule says their first-pass margin was at least theta, and the log keeps only the last pass's margin
+  const SP = 9, H = 84, LINE = 26, th = m.theta;
+  const yOf = function (mu, passes) {
+    if (passes > 1) return LINE / 2;
+    return mu === null || mu >= th ? LINE + 5 : LINE + 5 + (H - LINE - 11) * (1 - mu / th);
+  };
+  function strip(r) {
+    const c = r.cycles, n = c.passes.length, NS = "http://www.w3.org/2000/svg", T = th.toFixed(2);
+    const wrap = document.createElement("div");
+    wrap.className = "why";
+    wrap.innerHTML =
+      '<p class="cap"><b>Why.</b> After its first pass the small model takes a second only if its margin on its own new token ' +
+      '(best minus second-best logit) is at least ' + T + '; below that it stops and the full model verifies. One mark per cycle.</p>' +
+      '<div class="view" role="img"><div class="band" style="height:' + LINE + 'px"></div>' +
+      '<span class="axis" style="top:' + (LINE / 2 - 8) + 'px">≥ ' + T + '</span><span class="axis" style="top:' + (H - 17) + 'px">0</span>' +
+      '<div class="thr" style="top:' + LINE + 'px"><span>thresh&shy;old</span></div><div class="vin"></div></div>' +
+      '<div class="keys">' +
+      '<span><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="var(--small)"/></svg>one pass; height = margin</span>' +
+      '<span><svg width="12" height="12"><path d="M6 1 L11 11 L1 11 Z" fill="var(--small)"/></svg>took a second pass</span>' +
+      '<span><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="#fff" stroke="var(--small)" stroke-width="1.6"/></svg>hollow: the full model rejected a drafted token (filled: none)</span></div>';
+    const view = wrap.querySelector(".view");
+    const vin = view.querySelector(".vin");
+    view.setAttribute("aria-label", "One mark per cycle: cycles that stopped after one pass, placed by margin below the threshold " + T +
+      ", and cycles that took a second pass, above it");
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "marks"); svg.setAttribute("width", n * SP + SP); svg.setAttribute("height", H);
+    svg.setAttribute("aria-hidden", "true");
+    const marks = [];
+    for (let k = 0; k < n; k++) {
+      if (!c.passes[k]) { marks.push(null); continue; }
+      const x = k * SP + SP / 2, y = yOf(c.mu[k], c.passes[k]), ok = c.all[k];
+      const el = document.createElementNS(NS, c.passes[k] > 1 ? "path" : "circle");
+      if (c.passes[k] > 1) el.setAttribute("d", "M" + x + " " + (y - 4.5) + " L" + (x + 4.5) + " " + (y + 3.5) + " L" + (x - 4.5) + " " + (y + 3.5) + " Z");
+      else { el.setAttribute("cx", x); el.setAttribute("cy", y); el.setAttribute("r", 3.6); }
+      el.setAttribute("fill", ok ? "var(--small)" : "#fff");
+      el.setAttribute("stroke", "var(--small)"); el.setAttribute("stroke-width", ok ? 0 : 1.5);
+      el.setAttribute("class", "mark");
+      svg.appendChild(el); marks.push(el);
+    }
+    vin.appendChild(svg);
+    return { el: wrap, view: vin, svg: svg, marks: marks, shown: 0 };
+  }
+
+  function makeLane(r, color) {
+    const el = document.createElement("section");
+    el.className = "lane";
+    el.style.setProperty("--c", color);
+    el.innerHTML =
+      '<div class="top"><h2></h2><div class="how"></div>' +
+      '<div class="stats"><div class="rate"><span>0</span><small>tokens/s</small></div>' +
+      '<div class="count"></div><div class="badge"></div></div>' +
+      '<div class="bar"><i></i></div></div><div class="text"><div></div></div>';
+    el.querySelector("h2").textContent = r.name;
+    el.querySelector(".how").textContent = r.how;
+    el.querySelector(".badge").textContent = (r.tok_s / m.plain_base_tok_s).toFixed(2) + "× plain";
+    mainEl.appendChild(el);
+    const L = { r: r, el: el, rate: el.querySelector(".rate span"), count: el.querySelector(".count"),
+      bar: el.querySelector(".bar i"), text: el.querySelector(".text div"), shown: 0, k: 0 };
+    if (r.key === "gate") { L.strip = strip(r); el.appendChild(L.strip.el); }
+    return L;
+  }
+  const lanes = [makeLane(by.fixed, "var(--three)"), makeLane(by.gate, "var(--gate)")];
+  const ROWS = [["passes", "small-model passes per cycle"], ["one", "cycles that stopped after one pass"],
+    ["all", "cycles where the full model accepted every drafted token"], ["tpc", "tokens written per cycle"]];
+  const box = document.createElement("div");
+  box.className = "why";
+  box.innerHTML = '<p class="cap"><b>No gate.</b> Every cycle takes two small-model passes, however unsure the small model is ' +
+    'after the first. So far, per cycle:</p><table class="cmp"><thead><tr><th scope="col"><span class="sr">measure</span></th>' +
+    '<th scope="col">fixed</th><th scope="col">gate</th></tr></thead><tbody>' +
+    ROWS.map(function (x) { return '<tr><th scope="row">' + x[1] + '</th><td data-k="fixed-' + x[0] + '">–</td><td data-k="gate-' + x[0] + '">–</td></tr>'; }).join("") +
+    "</tbody></table>";
+  lanes[0].el.appendChild(box);
+  lanes.forEach(function (L) {
+    L.cells = {};
+    ROWS.forEach(function (x) { L.cells[x[0]] = box.querySelector('[data-k="' + L.r.key + "-" + x[0] + '"]'); });
+  });
+
+  function at(ev, t) {  // cycles finished by time t (ms); events are [ms, cumulative tokens]
+    let lo = 0, hi = ev.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (ev[mid][0] <= t) lo = mid + 1; else hi = mid; }
+    return lo;
+  }
+  const rateOf = function (r, t) { const k = at(r.events, t), n = k ? r.events[k - 1][1] : 0, done = n >= r.tokens;
+    return { n: n, k: k, done: done, secs: done ? r.seconds : t / 1000, rate: done ? r.tok_s : (t > 400 ? n / (t / 1000) : 0) }; };
+
+  function draw(t) {
+    let all = true;
+    const s = {};
+    lanes.forEach(function (L) {
+      const r = L.r, q = rateOf(r, t);
+      s[r.key] = q;
+      if (q.n > L.shown) {
+        const frag = document.createDocumentFragment();
+        for (let i = L.shown; i < q.n; i++) {
+          if (!r.pieces[i]) continue;
+          const sp = document.createElement("span");
+          if (r.src[i] !== "f") sp.className = r.src[i];
+          sp.textContent = r.pieces[i];
+          frag.appendChild(sp);
+        }
+        L.text.appendChild(frag);
+        L.shown = q.n;
+      }
+      L.rate.textContent = q.rate.toFixed(0);
+      L.count.textContent = fmt(q.n) + " / " + fmt(r.tokens) + " tokens · " + q.secs.toFixed(1) + " s";
+      L.bar.style.transform = "scaleX(" + (q.n / r.tokens) + ")";
+      const c = r.cycles, k = q.k;
+      if (k !== L.k) {
+        let p = 0, ok = 0, one = 0;
+        for (let i = 0; i < k; i++) { p += c.passes[i]; ok += c.all[i]; one += c.passes[i] === 1; }
+        const v = k ? { passes: (p / k).toFixed(2), one: pct(one / k), all: pct(ok / k), tpc: (r.events[k - 1][1] / k).toFixed(2) } : {};
+        ROWS.forEach(function (x) { L.cells[x[0]].textContent = k ? v[x[0]] : "–"; });
+        if (L.strip) {
+          const S = L.strip;
+          for (let i = S.shown; i < k; i++) if (S.marks[i]) S.marks[i].classList.add("on");
+          for (let i = k; i < S.shown; i++) if (S.marks[i]) S.marks[i].classList.remove("on");
+          S.shown = k;
+          S.svg.style.transform = "translateX(" + Math.min(0, S.view.clientWidth - 8 - k * SP) + "px)";
+        }
+        L.k = k;
+      }
+      L.el.classList.toggle("done", q.done);
+      if (!q.done) all = false;
+    });
+    const p = rateOf(ref.r, t);
+    ref.rate.textContent = p.rate.toFixed(0);
+    ref.bar.style.transform = "scaleX(" + (p.n / ref.r.tokens) + ")";
+    if (!p.done) all = false;
+    ratioEl.textContent = s.gate.rate && s.fixed.rate ? (s.gate.rate / s.fixed.rate).toFixed(3) + "×" : "–";
+    return all;
+  }
+
+  const END = Math.max.apply(null, G.runs.map(function (r) { return r.events[r.events.length - 1][0]; }));
+  const play = document.getElementById("g-play"), speedEl = document.getElementById("g-speed");
+  let vt = 0, last = 0, raf = 0, playing = false;
+  function clear() {
+    lanes.forEach(function (L) { L.shown = 0; L.k = -1; L.text.textContent = ""; });
+    vt = 0; draw(0);
+  }
+  function pause() { cancelAnimationFrame(raf); playing = false; play.textContent = vt >= END ? "Play again" : "Play"; }
+  function tick(now) {
+    vt += (now - last) * parseFloat(speedEl.value); last = now;
+    if (draw(Math.min(vt, END)) || vt >= END) { vt = END; pause(); return; }
+    raf = requestAnimationFrame(tick);
+  }
+  function start() {
+    if (vt >= END) clear();
+    playing = true; play.textContent = "Pause"; last = performance.now(); raf = requestAnimationFrame(tick);
+  }
+  play.addEventListener("click", function () { if (playing) pause(); else start(); });
+  document.getElementById("g-restart").addEventListener("click", function () { pause(); clear(); start(); });
+  document.getElementById("g-end").addEventListener("click", function () { pause(); vt = END; draw(END); pause(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.code === "Space" && panelKey("p-gate", e) && !(e.target.matches && e.target.matches("button"))) { e.preventDefault(); play.click(); }
+  });
+  document.getElementById("p-gate").addEventListener("tabhide", pause);
+  window.addEventListener("resize", function () { lanes.forEach(function (L) { L.k = -1; }); draw(Math.min(vt, END)); });
+  clear();
+})();
+</script>
+</body>
+</html>

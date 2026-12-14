@@ -1,0 +1,19 @@
+__pycache__/
+.venv/
+.pytest_cache/
+.DS_Store
+.ruff_cache/
+# raw cluster results are large and stay local (cluster/ss pull writes them to experiments/results/)
+experiments/
+figures/.cache/
+# raw per-run laptop outputs (tokens, cycles, drafter samples) stay local
+mlx/out/superrun/heldout/runs/
+mlx/out/superrun/heldout/rundrafts/
+mlx/out/superrun/runs_position/
+mlx/out/superrun/reproduce_runs/
+mlx/out/run_sh/
+# notes the analysis scripts append to
+model/out/prelim/prelim.md
+# the code-trained drafter's weights are distributed separately
+h100/drafters/L10lc/model.safetensors
+h100/drafters/L10lc/FINAL

@@ -1,0 +1,153 @@
+{
+ "traces": "experiments/results/cap/traces",
+ "cost": "experiments/results/cap/cost_h100_node2641.json",
+ "calibration": "model/out/policy/calibration_node2900.json",
+ "stride": 8,
+ "problems": 21,
+ "best_copy": "Action(m=7, passes=0, cap=0, drafter=None, theta=None, max_passes=0, theta_copy=None)",
+ "best_three": "Action(m=7, passes=2, cap=15, drafter=('L10', 4096), theta=None, max_passes=0, theta_copy=None)",
+ "best_fixed": "Action(m=7, passes=0, cap=0, drafter=None, theta=None, max_passes=0, theta_copy=None)",
+ "families": {
+  "copy_only": {
+   "references": {
+    "Action(m=7, passes=0, cap=0, drafter=None, theta=None, max_passes=0, theta_copy=None)": {
+     "rho0_tok_per_ms": 0.20258799554175547,
+     "states": 18172,
+     "per_state": {
+      "E_delta": 0.2921132674096625,
+      "upper": 0.15576735539439457,
+      "first_order": 0.15309680483048207,
+      "upper_over_best_fixed": 0.15576735539439457
+     },
+     "cells": {
+      "E_delta": 0.08324139427110101,
+      "upper": 0.04438789090249525,
+      "first_order": 0.040677913533198495,
+      "upper_over_best_fixed": 0.044387890902495286
+     },
+     "shaped_rate_over_real": 0.9904650202558476
+    }
+   },
+   "upper_over_best_fixed": {
+    "per_state": 0.15576735539439457,
+    "cells": 0.044387890902495286
+   }
+  },
+  "L10_w4096": {
+   "references": {
+    "Action(m=7, passes=2, cap=15, drafter=('L10', 4096), theta=None, max_passes=0, theta_copy=None)": {
+     "rho0_tok_per_ms": 0.18904751894385546,
+     "states": 14130,
+     "per_state": {
+      "E_delta": 1.4504587769523325,
+      "upper": 0.8070033461389468,
+      "first_order": 0.6737334234173383,
+      "upper_over_best_fixed": 0.6671763993752196
+     },
+     "cells": {
+      "E_delta": 0.6038102458104497,
+      "upper": 0.33594673391950297,
+      "first_order": 0.26420773491765376,
+      "upper_over_best_fixed": 0.23257041575048643
+     },
+     "shaped_rate_over_real": 1.001783374757497
+    }
+   },
+   "upper_over_best_fixed": {
+    "per_state": 0.6671763993752196,
+    "cells": 0.23257041575048643
+   }
+  },
+  "base_w4096": {
+   "references": {
+    "Action(m=7, passes=2, cap=15, drafter=('base', 4096), theta=None, max_passes=0, theta_copy=None)": {
+     "rho0_tok_per_ms": 0.1902114163564811,
+     "states": 9719,
+     "per_state": {
+      "E_delta": 1.4668552728438153,
+      "upper": 0.7889693225720089,
+      "first_order": 0.437625525412027,
+      "upper_over_best_fixed": 0.6436410745648569
+     },
+     "cells": {
+      "E_delta": 0.38981698365766987,
+      "upper": 0.2096687023029863,
+      "first_order": 0.14666784803058547,
+      "upper_over_best_fixed": 0.11140036927085162
+     },
+     "shaped_rate_over_real": 1.012180396826185
+    }
+   },
+   "upper_over_best_fixed": {
+    "per_state": 0.6436410745648569,
+    "cells": 0.11140036927085162
+   }
+  }
+ },
+ "upper_over_best_fixed": {
+  "per_state": 0.6671763993752196,
+  "cells": 0.23257041575048643
+ },
+ "per_problem_choice": {
+  "geomean": 1.0432897348922936,
+  "lo": 1.0180850878646301,
+  "hi": 1.0728830044294626,
+  "ahead": 8,
+  "n": 21,
+  "per_problem": {
+   "aime2025-0000": 1.1553,
+   "aime2025-0001": 1.1714,
+   "aime2025-0002": 1.0681,
+   "aime2025-0003": 1.115,
+   "aime2025-0004": 1.0624,
+   "aime2025-0005": 1.1258,
+   "aime2025-0006": 1.0,
+   "aime2025-0007": 1.2024,
+   "aime2025-0008": 1.0507,
+   "aime2025-0009": 1.0,
+   "lcb-abc387_a": 1.0,
+   "lcb-abc387_c": 1.0,
+   "lcb-abc388_a": 1.0,
+   "lcb-abc388_c": 1.0,
+   "lcb-abc388_e": 1.0,
+   "lcb-abc388_g": 1.0,
+   "lcb_hard-0000": 1.0,
+   "lcb_hard-0002": 1.0,
+   "lcb_hard-0004": 1.0,
+   "lcb_hard-0006": 1.0,
+   "lcb_hard-0008": 1.0
+  }
+ },
+ "tables": {
+  "thr_h100": {
+   "geomean": 1.0017624108485752,
+   "lo": 0.9945945738070842,
+   "hi": 1.0090533345321548,
+   "ahead": 12,
+   "n": 21,
+   "per_problem": {
+    "aime2025-0000": 1.0044,
+    "aime2025-0001": 1.0218,
+    "aime2025-0002": 0.9953,
+    "aime2025-0003": 0.9976,
+    "aime2025-0004": 1.0014,
+    "aime2025-0005": 1.0242,
+    "aime2025-0006": 1.0023,
+    "aime2025-0007": 1.0389,
+    "aime2025-0008": 1.0171,
+    "aime2025-0009": 1.0039,
+    "lcb-abc387_a": 0.9539,
+    "lcb-abc387_c": 1.0067,
+    "lcb-abc388_a": 0.9805,
+    "lcb-abc388_c": 0.9921,
+    "lcb-abc388_e": 0.9903,
+    "lcb-abc388_g": 1.0089,
+    "lcb_hard-0000": 1.0096,
+    "lcb_hard-0002": 0.9996,
+    "lcb_hard-0004": 0.9961,
+    "lcb_hard-0006": 0.9915,
+    "lcb_hard-0008": 1.0039
+   }
+  }
+ }
+}

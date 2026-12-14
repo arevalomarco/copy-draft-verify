@@ -1,0 +1,30 @@
+{
+ "id": "lcb-abc387_c",
+ "kind": "code",
+ "split": "tuning",
+ "seed": 0,
+ "cap": 8000,
+ "finished": "cap",
+ "n_tokens": 8000,
+ "prompt_len": 305,
+ "device": "m3pro",
+ "node": "HWRWTP24L4.tld",
+ "chip": "Apple M3 Pro",
+ "versions": {
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2"
+ },
+ "target": "mlx-community/Qwen3-4B-4bit",
+ "plain_tok_s": 39.47074157085025,
+ "t_plain_timed": false,
+ "attn": "stock",
+ "drafters": {
+  "base": "Qwen/Qwen3-0.6B",
+  "L14": "h100/drafters/L14",
+  "L10": "h100/drafters/L10"
+ },
+ "drafter_bits": 4,
+ "window_note": "drafter cache = prompt + W to W+1024 most recent tokens (models.WindowCache, slack 1024)",
+ "complete": true,
+ "wall_s": 260.5401017665863
+}
