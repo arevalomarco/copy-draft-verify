@@ -2,12 +2,11 @@
 
   uv run --with numpy --with matplotlib python figures/superrun_figs.py --out <dir>
 
-Writes <out>/numbers.tex (one macro per number, read as \\V{key}; a key with no value prints a red
-"pending: key"), <out>/figs/*.pdf and <out>/figs/tab_*.tex. Every value is read from a result file in this
-repository; the SOURCES list says which. A result that has not landed yet (held-out runs, laptop position
-runs, laptop policy) leaves its keys undefined and its figure or table as a marked placeholder, so rerunning
-after new results land updates every document. Per-trace copy and drafter counts are cached in
-figures/.cache/ (keyed by trace file size and mtime; gitignored, outside <out>).
+Writes <out>/numbers.tex (one macro per number, read as \\V{key}), <out>/figs/*.pdf and <out>/figs/tab_*.tex.
+The SOURCES list names every input. Some are in this repository (the laptop cost grid and traces, the fitted
+policies, the derived tables); the H100 cost grids, traces and per-run logs under experiments/results/ are
+not, and the script stops at the first one it needs, so it does not run from a fresh clone. Per-trace copy and
+drafter counts are cached in figures/.cache/ (keyed by trace file size and mtime; gitignored, outside <out>).
 """
 
 import argparse

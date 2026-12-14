@@ -22,6 +22,12 @@ a local notes file that is not committed). Inputs are the cost grids and traces 
 | `bound.py`, `upper.py` | best table found per context bin, and the upper estimate of any cycle-start policy's gain |
 | `prelim.py` | the first dry run, on the data that existed before the trace captures (needs earlier cluster outputs that are not in this repository) |
 
+The shipped laptop gate, `out/policy/policy_m3pro_mg_gate.json`, was fitted on the 11 laptop tuning traces that
+had drafter margins when the held-out runs started (their ids are in `out/prelim/margin_m3pro.json`).
+`out/prelim/margin_m3pro21.json` is a later refit on all 21 traces; it gives somewhat different thresholds and
+was not run on the device. Running `margin.py` on the committed traces therefore reproduces the refit, not the
+shipped file. `out/policy/cap/` is the first H100 fit, kept because the figure script reads its report.
+
 Order used for the report: `compile.py` and `margin.py --write` on tuning traces (policies), the held-out runs
 on each device, `heldout.py` per run set (tags `cap`, `eval2`, `eval3`, `m3pro`), then `final_tables.py`.
 Tests: `../tests/test_model.py`, `../tests/test_policy.py`.

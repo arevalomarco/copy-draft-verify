@@ -52,4 +52,4 @@ timed pass costs are in `cost_m3pro.json`.
 
 Measured on an M1 Max (32 GB), 8 development prompts, 2,500 tokens: copy drafts (1 token) 1.01x plain decoding;
 three levels 0.91x. Extra rows are expensive on that chip (a 2-row pass costs 1.5 one-row passes), which the
-M3 Pro does not share; all laptop results in the report are from the M3 Pro.
+M3 Pro does not share; all laptop results in the report are from the M3 Pro, and the M1 Max measurements are not included here.

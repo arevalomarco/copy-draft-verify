@@ -3,7 +3,7 @@
   "id": "aime2025-0000",
   "kind": "math",
   "split": "tuning",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -65,7 +65,7 @@
   "id": "aime2025-0001",
   "kind": "math",
   "split": "tuning",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -238,7 +238,7 @@
   "id": "aime2025-0002",
   "kind": "math",
   "split": "tuning",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -379,7 +379,7 @@
   "id": "aime2025-0003",
   "kind": "math",
   "split": "tuning",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -466,7 +466,7 @@
   "id": "aime2025-0004",
   "kind": "math",
   "split": "tuning",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -570,7 +570,7 @@
   "id": "aime2025-0005",
   "kind": "math",
   "split": "tuning",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -685,7 +685,7 @@
   "id": "aime2025-0006",
   "kind": "math",
   "split": "tuning",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -836,7 +836,7 @@
   "id": "aime2025-0007",
   "kind": "math",
   "split": "tuning",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -963,7 +963,7 @@
   "id": "aime2025-0008",
   "kind": "math",
   "split": "tuning",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -1095,7 +1095,7 @@
   "id": "aime2025-0009",
   "kind": "math",
   "split": "tuning",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -1409,7 +1409,7 @@
   "id": "lcb_hard-0000",
   "kind": "code",
   "split": "tuning",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -1814,7 +1814,7 @@
   "id": "lcb_hard-0002",
   "kind": "code",
   "split": "tuning",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -2566,7 +2566,7 @@
   "id": "lcb_hard-0004",
   "kind": "code",
   "split": "tuning",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -3197,7 +3197,7 @@
   "id": "lcb_hard-0006",
   "kind": "code",
   "split": "tuning",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -4244,7 +4244,7 @@
   "id": "lcb_hard-0008",
   "kind": "code",
   "split": "tuning",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -5072,7 +5072,7 @@
   "id": "lcb_hard-0001",
   "kind": "code",
   "split": "heldout",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -5862,7 +5862,7 @@
   "id": "lcb_hard-0003",
   "kind": "code",
   "split": "heldout",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -6519,7 +6519,7 @@
   "id": "lcb_hard-0005",
   "kind": "code",
   "split": "heldout",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -7329,7 +7329,7 @@
   "id": "lcb_hard-0007",
   "kind": "code",
   "split": "heldout",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,
@@ -8140,7 +8140,7 @@
   "id": "lcb_hard-0009",
   "kind": "code",
   "split": "heldout",
-  "source": "experiments/results/R/A/prompts.jsonl",
+  "source": "h100/distill/data/eval_prompts.jsonl",
   "prompt_ids": [
    151644,
    872,

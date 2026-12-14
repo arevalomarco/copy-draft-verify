@@ -6,7 +6,10 @@
 # one after another, and the page replays them side by side at the speeds measured here.
 set -e
 cd "$(dirname "$0")/.."
-export HF_HUB_OFFLINE=1
+HUB=${HF_HOME:-$HOME/.cache/huggingface}/hub
+if [ -d "$HUB/models--mlx-community--Qwen3-4B-4bit" ] && [ -d "$HUB/models--Qwen--Qwen3-0.6B" ]; then
+  export HF_HUB_OFFLINE=1
+fi
 if pmset -g batt 2>/dev/null | grep -q "Battery Power" || [ "$(pmset -g 2>/dev/null | awk '/powermode|lowpowermode/ {print $2; exit}')" = "1" ]; then
   echo "WARNING: on battery or in Low Power Mode. The recorded speeds will be lower than the measured results."
 fi

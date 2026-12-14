@@ -1,6 +1,6 @@
 {
  "fixed": "2026-12-13",
- "rule": "tuning = AIME 2025 (Job A) + LiveCodeBench pool even indices after sorting by id; held-out = AIME 2024 test third (h100/decoder.py split_of) + LiveCodeBench odd indices; AIME 2024 train/val unused (distilled drafters saw train)",
+ "rule": "tuning = AIME 2025 + LiveCodeBench pool even indices after sorting by id; held-out = AIME 2024 test third (h100/decoder.py split_of) + LiveCodeBench odd indices; AIME 2024 train/val unused (distilled drafters saw train)",
  "tuning": {
   "math": [
    "aime2025-0000",
@@ -78,7 +78,7 @@
   "aime-2024-II-9"
  ],
  "sources": {
-  "aime2025-*, lcb_hard-*": "experiments/results/R/A/prompts.jsonl",
+  "aime2025-*, lcb_hard-*": "h100/distill/data/eval_prompts.jsonl",
   "aime-2024-*": "h100/data/aime30.json",
   "lcb-abc*": "mlx/data/problems.json"
  }

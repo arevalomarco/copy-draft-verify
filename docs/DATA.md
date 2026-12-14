@@ -1,6 +1,6 @@
 # Result formats (the contract between jobs and analysis)
 
-Remote results land in `~/ss/runs/<job name>/` on the cluster; `cluster/ss pull <job name>` copies them to `results/<job name>/`, and the Slurm logs `~/ss/runs/<job name>.<job id>.log` to `results/<job name>/slurm/`. Paths below are relative to one job's results folder. Token ids are Qwen3 tokenizer ids. Positions count output tokens from 0 (the first generated token).
+Remote results land in `~/ss/runs/<job name>/` on the cluster; `cluster/ss pull <job name>` copies them to `experiments/results/<job name>/`, and the Slurm logs `~/ss/runs/<job name>.<job id>.log` to `experiments/results/<job name>/slurm/`. Paths below are relative to one job's results folder. Token ids are Qwen3 tokenizer ids. Positions count output tokens from 0 (the first generated token).
 
 ## Job cap (`results/cap/`, `h100/capture_job.sh`)
 

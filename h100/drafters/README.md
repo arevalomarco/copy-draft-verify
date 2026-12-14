@@ -50,3 +50,9 @@ A 14-layer variant was distilled the same way; it is not in this repository.
 Acceptance is the share of positions where the drafter, given the recorded prefix and the same per-position
 noise, samples the token the 4B committed. On the 12 LiveCodeBench traces, which the drafter was not trained
 on, `L10` reaches 0.573; see `L10/acceptance.md`.
+
+## License
+
+`L10` is a modified version of `Qwen/Qwen3-0.6B` (https://huggingface.co/Qwen/Qwen3-0.6B), which the Qwen team
+releases under the Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0). The modifications are the
+layer pruning and the distillation described above. The weights here are distributed under the same license.

@@ -1,6 +1,7 @@
 # Copy, Draft, Verify: three-level speculative decoding for long reasoning
 
-Marco Arevalo, Bobby Costin, Abimalek Mekuriya. MIT 6.5940 (Fall 2026) final project.
+Marco Arevalo, Bobby Costin, Abimalek Mekuriya. MIT 6.5940 (Fall 2026) final project. "The report" below
+means our project report for that course.
 
 **Demo:** https://arevalomarco.github.io/copy-draft-verify/ (a replay of real laptop runs; no install needed)
 
@@ -181,6 +182,10 @@ its weights (626 MB) are not, and are available on request.
 | `docs/` | the file formats of traces, cost grids, runs and policy files |
 | `tests/` | the test suite |
 
+Three names in the tree are working names from the project: `mlx/out/superrun/` holds the outputs of the final
+round of laptop measurements, `model/out/prelim/` holds every derived table (including the final ones), and
+the `rtx` job is the one that records drafter samples on each run's own text ("run text").
+
 ## Tests
 
 ```bash
@@ -191,7 +196,21 @@ tests/run.sh gpu    # also checks the MLX decoders against plain decoding with t
 The fast tests cover the copy lookup, shared-noise sampling, the cost model, replay and the policy file
 contract, using tiny random models on the CPU for the H100 decoder.
 
+## Data and attribution
+
+- **Problems.** The math problems are AIME problems, taken from the Hugging Face datasets
+  `Maxwell-Jia/AIME_2024` (AIME 2024) and `di-zhang-fdu/AIME_1983_2024` (training traces), and the AIME 2025
+  set of the test-time-speculation benchmark scripts. The code problems are from LiveCodeBench
+  (`livecodebench/code_generation`). Problem statements appear in `h100/data/`, `mlx/data/`,
+  `h100/distill/data/` and the demo's data files so that runs are reproducible; they belong to their authors
+  and are not covered by this repository's license.
+- **Models.** Qwen3-4B and Qwen3-0.6B are released by the Qwen team under the Apache License 2.0. The drafter
+  in `h100/drafters/L10` is a modified version of Qwen3-0.6B (pruned to 10 layers, then distilled) and is
+  distributed under the same license.
+- **Code.** `h100/distill/sgl.py` is adapted from the test-time-speculation fork of SGLang (Apache License
+  2.0); `cluster/env_sglang.sh` installs that fork.
+
 ## License
 
-MIT, see `LICENSE`. The models this code runs (Qwen3-4B, Qwen3-0.6B) are released by their authors under the
-Apache 2.0 license.
+The code in this repository is released under the MIT license, see `LICENSE`, except where a file says
+otherwise.

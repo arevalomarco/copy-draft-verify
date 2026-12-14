@@ -1,7 +1,8 @@
-"""SGLang server lifecycle, streaming /generate client and crash-safe JSONL, used by gen.py.
+"""SGLang server lifecycle for gen.py: start, health wait, stop and GPU drain.
 
-Server start, health wait, stop and GPU drain, warm-up and abort follow experiments/tts/run_bs1.py of
-the TTS fork (github.com/avinkumarUT/test-time-speculation, Apache-2.0).
+Adapted from experiments/tts/run_bs1.py of the test-time-speculation fork of SGLang
+(github.com/avinkumarUT/test-time-speculation), which is licensed under the Apache License 2.0
+(http://www.apache.org/licenses/LICENSE-2.0). This file is a modified version of that code.
 """
 
 import json
@@ -146,107 +147,3 @@ class Server:
                 return
             time.sleep(5)
         log(f"WARNING: GPU not drained: {gpu_used_mb()} MiB")
-
-
-def parse_sse(lines, clock):
-    """(time, object) for each event of an SGLang /generate stream, up to `data: [DONE]`.
-
-    `clock` is read as soon as an event's line arrives.
-    """
-    for raw in lines:
-        t = clock()
-        line = raw.strip()
-        if not line.startswith(b"data:"):
-            continue
-        data = line[len(b"data:") :].strip()
-        if data == b"[DONE]":
-            return
-        obj = json.loads(data)
-        if "error" in obj:
-            raise RuntimeError(f"server error: {obj['error']}")
-        yield t, obj
-
-
-def collect_stream(events):
-    """Concatenate incremental chunks (--incremental-streaming-output: each carries only new ids).
-
-    Returns (output_ids, chunks, final meta_info); chunks are [cumulative tokens, seconds] for
-    chunks that carried tokens.
-    """
-    ids, chunks, meta = [], [], None
-    for t, obj in events:
-        delta = obj.get("output_ids") or []
-        if delta:
-            ids.extend(delta)
-            chunks.append([len(ids), round(t, 6)])
-        meta = obj.get("meta_info", meta)
-    if meta is None or not meta.get("finish_reason"):
-        raise RuntimeError("stream ended before the request finished")
-    return ids, chunks, meta
-
-
-def stream_generate(url, payload, timeout):
-    """POST a streaming /generate request; returns the parsed result and timings."""
-    req = urllib.request.Request(
-        f"{url}/generate",
-        data=json.dumps({**payload, "stream": True}).encode(),
-        headers={"Content-Type": "application/json"},
-    )
-    t0 = time.perf_counter()
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        ids, chunks, meta = collect_stream(parse_sse(resp, lambda: time.perf_counter() - t0))
-    wall = time.perf_counter() - t0
-    return {
-        "output_ids": ids,
-        "chunks": chunks,
-        "wall_s": round(wall, 6),
-        "ttft_s": chunks[0][1] if chunks else None,
-        "meta_info": meta,
-    }
-
-
-def flush_cache(url, tries=6):
-    """POST /flush_cache; it answers 400 while the scheduler is not idle, so retry with backoff."""
-    for i in range(tries):
-        try:
-            return http_json(f"{url}/flush_cache", payload={})
-        except urllib.error.HTTPError as e:
-            if e.code != 400 or i == tries - 1:
-                raise
-            time.sleep(0.5 * 2**i)
-
-
-def latest_by_rid(records):
-    """The last record of each rid: a retried request supersedes its earlier error records."""
-    return list({r["rid"]: r for r in records}.values())
-
-
-def repair_jsonl(path):
-    """Drop a trailing partial line left by a process killed mid-write."""
-    if not os.path.exists(path):
-        return
-    with open(path, "rb+") as f:
-        data = f.read()
-        if data and not data.endswith(b"\n"):
-            f.truncate(data.rfind(b"\n") + 1)
-
-
-def read_jsonl(path):
-    if not os.path.exists(path):
-        return []
-    with open(path) as f:
-        return [json.loads(line) for line in f if line.strip()]
-
-
-def append_jsonl(path, rec):
-    with open(path, "a") as f:
-        f.write(json.dumps(rec) + "\n")
-        f.flush()
-        os.fsync(f.fileno())
-
-
-def write_json(path, obj):
-    tmp = f"{path}.tmp"
-    with open(tmp, "w") as f:
-        json.dump(obj, f, indent=1)
-    os.replace(tmp, path)
